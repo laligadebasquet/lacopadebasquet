@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin | La Copa de Basquet</title>
+<link rel="icon" href="/logo.png">
+<!--
+  lacopadebasquet.com/admin (Mauricio, 9 dic 2026).
+  El Admin es UNO solo para la liga y la copa: vive en laligadebasquet.com
+  y con ?liga=prepas abre ya en La Copa de Basquet (la llave sigue siendo
+  "prepas" para no mover lo guardado). No es copia del Admin a proposito:
+  con dos copias cada arreglo habria que hacerlo dos veces. Esta pagina solo
+  le da a Mauricio un link de la copa que no diga "liga".
+-->
+<meta http-equiv="refresh" content="0; url=https://www.laligadebasquet.com/admin.html?liga=prepas">
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+       background:#1846c9;color:#fff;font-family:Montserrat,system-ui,sans-serif;text-align:center}
+  a{color:#fff;font-weight:800}
+  img{width:96px;height:96px;display:block;margin:0 auto 16px}
+</style>
+</head>
+<body>
+  <div>
+    <img src="/logo.png" alt="">
+    <p>Abriendo el Admin de La Copa de Basquet…</p>
+    <p><a id="ir" href="https://www.laligadebasquet.com/admin.html?liga=prepas">Entrar</a></p>
+  </div>
+<script>
+  // replace y no href: el boton de regresar no debe volver a esta pantalla.
+  location.replace(document.getElementById("ir").href);
+</script>
+</body>
+</html>
