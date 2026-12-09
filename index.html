@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<!-- Página provisional de lacopadebasquet.com (9 dic 2026). Mauricio quiso
+     conectar el dominio antes de tener la página completa (la copia de la de
+     la liga con los colores de la copa); mientras, aquí va lo mismo que dice
+     la primera lámina del carrusel aprobado y el WhatsApp para inscribirse. -->
+<title>La Copa de Basquet</title>
+<meta name="description" content="La Copa de Basquet · Edición Febrero · Sábado 20 y domingo 21 de febrero en Jaguares Monterrey. Varonil y femenil.">
+<meta property="og:title" content="La Copa de Basquet">
+<meta property="og:description" content="Edición Febrero · Sábado 20 y domingo 21 de febrero · Jaguares Monterrey">
+<meta property="og:image" content="https://lacopadebasquet.com/logo.png">
+<meta name="theme-color" content="#1846c9">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,700;0,800;0,900;1,900&display=swap" rel="stylesheet">
+<style>
+  /* Marca de la copa: azul #1846c9 con luz de arriba y orillas oscuras,
+     rosa #f0338c, marino #0b1d4d para sombras (CLAUDE.md). */
+  :root{
+    --rosa:#f0338c;
+    --marino:#0b1d4d;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:#0b2470}
+  body{
+    min-height:100vh;min-height:100svh;
+    background:radial-gradient(130% 85% at 50% 8%,#3d78ff 0%,#1d4fd6 42%,#12379f 75%,#0b2470 100%) fixed;
+    color:#fff;font-family:Montserrat,'Segoe UI',Arial,sans-serif;font-weight:800;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:48px 16px calc(32px + env(safe-area-inset-bottom));
+    text-align:center;position:relative;overflow-x:hidden;
+  }
+  /* La red igual que en el carrusel: cuerda clara y un poco desenfocada
+     encima del azul. Mauricio rechazó la red en dos azules ("se ve muy
+     artificial"). Va fija para que no se estire en pantallas largas. */
+  .fondo{position:fixed;inset:0;pointer-events:none;z-index:0}
+  .red{background:url(fondo_red.jpg) center/cover;filter:invert(1) brightness(1.6) contrast(1.1) grayscale(1) blur(.6px);mix-blend-mode:screen;opacity:.55}
+  .sombra{background:radial-gradient(ellipse 80% 75% at 50% 42%,transparent 55%,rgba(3,10,40,.45) 100%)}
+  .grano{width:100%;height:100%;opacity:.10;mix-blend-mode:overlay}
+  main{position:relative;z-index:1;width:100%;max-width:640px;display:flex;flex-direction:column;align-items:center}
+
+  /* En computadora el nombre va en una sola línea, como en la lámina. */
+  @media (min-width:760px){ h1{white-space:nowrap} }
+  .logo{width:92px;height:92px;margin-bottom:22px}
+  h1{font-size:clamp(30px,8.4vw,58px);font-weight:800;letter-spacing:.06em;line-height:1.05}
+  /* Cinta como "EDICIÓN FEBRERO" del carrusel: rosa, itálica, sombra marino. */
+  .cinta{margin:26px 0 30px;background:var(--rosa);font-style:italic;font-weight:900;letter-spacing:.14em;
+    font-size:clamp(20px,5.4vw,34px);padding:10px 24px 11px 28px;box-shadow:7px 7px 0 var(--marino);line-height:1}
+  .p{background:var(--rosa);border-radius:10px;padding:8px 16px;line-height:1.15;font-size:clamp(16px,4.4vw,26px)}
+  .fechas{margin-top:14px}
+  .cat{margin-top:30px;font-size:clamp(40px,12vw,68px);line-height:1}
+  .cat small{display:block;font-size:clamp(11px,2.9vw,17px);font-weight:700;margin-top:10px;letter-spacing:.02em}
+
+  .whats{margin-top:38px;display:inline-flex;align-items:center;gap:12px;background:#fff;color:var(--marino);
+    text-decoration:none;font-weight:800;font-size:clamp(15px,4vw,19px);padding:15px 24px;border-radius:999px;
+    box-shadow:0 8px 24px rgba(3,10,40,.35);transition:transform .12s ease}
+  .whats:hover{transform:translateY(-2px)}
+  .whats svg{flex:none}
+  .sede{margin-top:26px;display:flex;align-items:center;gap:8px;font-size:clamp(13px,3.4vw,16px);font-weight:700;opacity:.95}
+</style>
+</head>
+<body>
+<div class="fondo red"></div>
+<div class="fondo sombra"></div>
+<svg class="fondo grano" aria-hidden="true"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#g)"/></svg>
+
+<main>
+  <img class="logo" src="logo.png" alt="">
+  <h1>LA COPA DE BASQUET</h1>
+  <div class="cinta">EDICIÓN FEBRERO</div>
+  <div class="p">VARONIL Y FEMENIL</div>
+  <!-- Corte fijo como en el carrusel: en celular "DE FEBRERO" quedaba
+       partido al azar. -->
+  <div class="p fechas">SÁBADO 20 Y DOMINGO 21<br>DE FEBRERO</div>
+  <div class="cat">2009 - 2012<small>SE ADMITEN MÁXIMO 2 JUGADORES 2008 POR EQUIPO</small></div>
+
+  <!-- Mientras no esté el formulario de la página, la inscripción es por
+       WhatsApp al número de la copa, con el mensaje ya escrito. -->
+  <a class="whats" href="https://wa.me/528117817451?text=Hola%2C%20quiero%20inscribir%20un%20equipo%20en%20La%20Copa%20de%20Basquet" target="_blank" rel="noopener">
+    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="#25d366" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/><path fill="#fff" d="M8.6 7.2c.2-.5.5-.5.7-.5h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.5.7c-.1.2-.2.3 0 .6.4.7 1 1.4 1.6 1.9.7.6 1.3.8 1.6.9.2.1.4.1.5-.1l.8-.9c.2-.2.3-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.2.1.9-.2 1.6-.3.7-1.6 1.4-2.2 1.4-.6.1-1.2.3-4-.8-3.3-1.3-5.4-4.7-5.5-4.9-.2-.2-1.3-1.7-1.3-3.3 0-1.6.8-2.3 1.1-2.6z"/></svg>
+    INSCRÍBETE · 81 1781 7451
+  </a>
+  <div class="sede">
+    <svg width="14" height="20" viewBox="0 0 24 34" aria-hidden="true"><path fill="#fff" fill-rule="evenodd" d="M12 0a12 12 0 0 0-12 12c0 8 12 22 12 22s12-14 12-22A12 12 0 0 0 12 0zm0 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10z"/></svg>
+    JAGUARES MONTERREY
+  </div>
+</main>
+</body>
+</html>
