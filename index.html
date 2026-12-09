@@ -9628,7 +9628,7 @@ async function abrirEquipoReinscripcion(codigo){
     }
     const botones = r.jugadores.map((j, i) => `
       <button class="rei-jug" ${j.confirmado ? "disabled" : ""} onclick="reiElegir(${i})">
-        <span>${reiEsc(j.nombre)}</span>${j.confirmado ? '<span class="rei-ok">✓ CONFIRMADO</span>' : "<span>›</span>"}
+        <span>${reiEsc(j.nombre)}</span>${j.confirmado ? '<span class="rei-ok">✓ INSCRITO</span>' : "<span>›</span>"}
       </button>`).join("");
     /* Equipo nuevo que ya tiene gente (30 nov 2026): nadie viene de la
        temporada pasada (sin id), así que no hay nombre que tocar. Se enseña
@@ -10736,8 +10736,8 @@ async function enviarAltaJugador(){
     renderJugadores();
     // yaJugo: el servidor lo reconoció de otra temporada (mismo correo, o
     // mismo nombre y fecha de nacimiento) y le puso su mismo ID de jugador.
-    mostrarMsgInsc("iJgMsg","ok", "¡Listo, " + nombre + "! Ya quedaste dado de alta en " + equipo +
-      "" + " Te mandamos un correo de bienvenida a " + correo + ".");
+    mostrarMsgInsc("iJgMsg","ok", "¡Listo, " + nombre.toUpperCase() + "! Ya quedaste dado de alta en " + String(equipo).toUpperCase() +
+      "." + " Te mandamos un correo de bienvenida a " + correo + ".");
     document.getElementById("iJgNombre").value = "";
     document.getElementById("iJgApellido").value = "";
     document.getElementById("iJgFechaNac").value = "";
