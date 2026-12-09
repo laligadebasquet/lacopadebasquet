@@ -9634,14 +9634,14 @@ async function abrirEquipoReinscripcion(codigo){
        temporada pasada (sin id), así que no hay nombre que tocar. Se enseña
        quién va, para el capitán, y el alta es el botón principal. */
     if(!r.jugadores.some(j => j.id)){
-      reiPintar(r.equipo, r.categoria + " · Temporada " + r.temporada, `
+      reiPintar(r.equipo, r.categoria + " · " + r.temporada, `
         <p class="rei-nota">Estos jugadores ya están inscritos. ¿Falta el tuyo?</p>
         <a class="insc-btn" style="display:block;text-align:center;text-decoration:none;margin-bottom:14px;"
            href="?view=inscripcion&tab=jugador&codigo=${encodeURIComponent(REI.codigo)}">DARME DE ALTA</a>
         <div class="rei-lista">${botones}</div>`);
       return;
     }
-    reiPintar(r.equipo, r.categoria + " · Temporada " + r.temporada, `
+    reiPintar(r.equipo, r.categoria + " · " + r.temporada, `
       <p class="rei-nota">Toca tu nombre para quedar en el equipo esta temporada.</p>
       <div class="rei-lista">${botones || '<p class="rei-nota">Todavía no hay jugadores de la temporada pasada.</p>'}</div>
       <a class="insc-btn" style="display:block;text-align:center;text-decoration:none;background:transparent;color:var(--text, #111);border:1.5px solid var(--border, #E2E2E2);"
@@ -9780,7 +9780,7 @@ async function reiConfirmar(){
     }
     document.getElementById("reiCuerpo").innerHTML = `
       <div class="enc-gracias"><b class="enc-gracias-titulo">¡Listo, ${reiEsc(REI.elegido.nombre)}! 🏀</b>
-        <p class="rei-nota">Ya quedaste en el equipo. Te mandamos tu credencial de la temporada a tu correo.</p></div>
+        <p class="rei-nota">Ya quedaste en el equipo. Te mandamos tu credencial de la copa a tu correo.</p></div>
       <button class="insc-btn" onclick="abrirEquipoReinscripcion(REI.codigo)">VER MI EQUIPO</button>`;
   }catch(err){
     btn.disabled = false;
@@ -9799,7 +9799,7 @@ async function reiConfirmar(){
    de temporada (encuesta). Al cerrar la ventana
    de la reinscripción vuelve a salir esta pantalla.
    ============================================================ */
-const PROX_LINKS_LIBRES = ["reinscribir", "equipo", "credencial", "inscripcion", "pagos", "encuesta"];  // sin "reglamento": la copa no tiene
+const PROX_LINKS_LIBRES = ["equipo", "credencial", "inscripcion", "pagos"];  // primera edición: sin reglamento, reinscripción ni encuesta
 /* Sin cuenta regresiva: Mauricio la quitó el 25 nov 2026; solo la fecha. */
 function mostrarProximamente(){
   if(!CONFIG.proximamente) return;
@@ -10736,8 +10736,8 @@ async function enviarAltaJugador(){
     renderJugadores();
     // yaJugo: el servidor lo reconoció de otra temporada (mismo correo, o
     // mismo nombre y fecha de nacimiento) y le puso su mismo ID de jugador.
-    mostrarMsgInsc("iJgMsg","ok", (data.yaJugo ? "¡Qué gusto verte de nuevo, " : "¡Listo, ") + nombre + "! Ya quedaste dado de alta en " + equipo +
-      (data.yaJugo ? ". Tu historial de temporadas pasadas sigue contigo." : "") + " Te mandamos un correo de bienvenida a " + correo + ".");
+    mostrarMsgInsc("iJgMsg","ok", "¡Listo, " + nombre + "! Ya quedaste dado de alta en " + equipo +
+      "" + " Te mandamos un correo de bienvenida a " + correo + ".");
     document.getElementById("iJgNombre").value = "";
     document.getElementById("iJgApellido").value = "";
     document.getElementById("iJgFechaNac").value = "";
