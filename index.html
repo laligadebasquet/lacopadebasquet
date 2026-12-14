@@ -2852,7 +2852,7 @@
     <!-- Playoffs vivía dentro de "Rol de Partidos y Estadística". Mauricio
          la quiso como pestaña propia, a la derecha de ese menú (9 oct): ya
          es lo que la gente viene a ver. -->
-    <button data-view="playoffs">Playoffs</button>
+    <button data-view="playoffs">Eliminatoria</button>
     <!-- Ranking y Tendencias eran una sola pestaña con dos botones adentro.
          Se separaron: cada una es suya. El orden que pidió Mauricio es
          Ranking, Tendencias y luego Jugadores. -->
@@ -2883,7 +2883,7 @@
 </div>
 
 <!-- Barra de abajo, solo en celular. Arriba, en el teléfono, solo se veía
-     "Rol de Partidos y Estadística": Playoffs, Ranking, Jugadores y lo demás
+     "Rol de Partidos y Estadística": Eliminatoria, Ranking, Jugadores y lo demás
      quedaban escondidos a la derecha sin que nada lo dijera (Mauricio, 9 oct:
      "la vista de celular es la experiencia importante"). Los botones solo
      "pican" la pestaña de arriba, así que todo lo demás sigue igual. -->
@@ -2891,7 +2891,7 @@
   <button type="button" data-ir="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg><span>Inicio</span></button>
   <button type="button" data-ir="rol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Rol</span></button>
   <button type="button" data-ir="tabla"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Tabla</span></button>
-  <button type="button" data-ir="playoffs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 01-10 0zM7 6H4a3 3 0 003 4M17 6h3a3 3 0 01-3 4M12 14v4M8 21h8"/></svg><span>Playoffs</span></button>
+  <button type="button" data-ir="playoffs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 01-10 0zM7 6H4a3 3 0 003 4M17 6h3a3 3 0 01-3 4M12 14v4M8 21h8"/></svg><span>Eliminatoria</span></button>
   <button type="button" data-ir="mas" aria-haspopup="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Más</span></button>
 </nav>
 <div class="mas-fondo" id="masFondo" onclick="cerrarMasCel()"></div>
@@ -3679,7 +3679,14 @@ function mapIntegrantesCsv(rows){
 /* Los partidos de playoffs no se suman a nada del jugador ni del equipo:
    partidos jugados, puntos, asistencia y record son de temporada regular
    (Mauricio, 3 nov 2026: en la ficha del equipo ya se sumaban). */
-function esDePlayoffs(fecha){ return String(fecha || "").slice(0, 10) >= "2026-11-02"; }
+/* LA REGLA (Mauricio, 14 dic 2026): los playoffs van del primer partido a la
+   final, y con la final se acaba la temporada. Antes no tenían fin: todo lo de
+   enero 2027 contaba como playoffs y la tabla se habría quedado en ceros. Las
+   fechas son las de PLAYOFFS_CUADRO; prueba_fin_de_playoffs.js lo vigila. */
+function esDePlayoffs(fecha){
+  const f = String(fecha || "").slice(0, 10);
+  return f === "2027-02-21";
+}
 
 function mapAsistenciaCsv(rows){
   const fechas = {}; // equipo -> jugador -> { fecha: true }
@@ -4049,7 +4056,7 @@ function renderResumenInicio(){
   const letras = letrasPlayoffs();
   /* Mauricio, 6 nov 2026: ya en playoffs la tabla general no dice nada;
      en su lugar van los cruces de la ronda que se está jugando. */
-  if(hoyISO() >= "2026-11-02"){
+  if(Object.keys(PLAYOFFS_CUADRO).length && esDePlayoffs(hoyISO())){
     caja.innerHTML = crucesInicioHTML(cats);
     /* Con las cuatro categorías son diez cruces: si la columna no cabe en la
        pantalla, pegada arriba se le cortaba lo de abajo. */
@@ -4082,7 +4089,7 @@ function crucesInicioHTML(cats){
     const x = p[l], s = poSembrado(x, p.cat);
     return { txt: s || (typeof x === "number" ? x + "º lugar" : x), pend: !s };
   };
-  let html = '<div class="resumen-tit">Playoffs</div>';
+  let html = '<div class="resumen-tit">Eliminatoria</div>';
   cats.forEach(c => {
     const suyos = partidosDePlayoffs().filter(p => p.cat === c);
     if(!suyos.length) return;
@@ -4278,7 +4285,7 @@ function vistaActual(){
 
 const NOMBRE_DE_VISTA = {
   inicio:"Inicio", rol:"Rol de partidos", resultados:"Resultados",
-  tabla:"Tabla de posiciones", playoffs:"Playoffs", concentrado:"Concentrado",
+  tabla:"Tabla de posiciones", playoffs:"Eliminatoria", concentrado:"Concentrado",
   sanciones:"Sanciones", credencial:"Jugadores",
   ranking:"Ranking", tendencias:"Tendencias",
   inscripcion:"Inscripción", equipos:"Equipos", reglamento:"Reglamento",
@@ -4723,7 +4730,7 @@ function fichaEquipoHTML(equipo){
     </div>`;
 
   /* Mauricio (11 nov 2026): en cada partido de la ficha, si fue de temporada
-     regular o de qué instancia de playoffs (repechaje, cuartos, semifinal,
+     regular o de qué instancia de la eliminatoria (repechaje, cuartos, semifinal,
      final). La ronda sale de rondaDePartido, el mismo dato del cuadro. */
   const instancia = m => {
     const ronda = m.ronda || rondaDePartido(m);
@@ -5191,7 +5198,7 @@ function horaBonita(hora){
 /* ============================================================
    FILTRO POR CATEGORÍA — los mismos botones en varias pestañas
 
-   Rol de Partidos, Resultados, Tabla de Posiciones, Playoffs y Jugadores
+   Rol de Partidos, Resultados, Tabla de Posiciones, Eliminatoria y Jugadores
    comparten esta botonera. Cada pestaña recuerda su propia selección, así
    que filtrar el rol por Femenil A no te cambia lo que estabas viendo en la
    tabla.
@@ -5649,7 +5656,7 @@ function renderRol(){
      (Mauricio, 9 oct). Ya tienen su pestaña; aquí basta con un botón. */
   let html = botones;
   const po = playoffsEnRol(cat);
-  if(po) html += '<details class="po-plegado"><summary>🏆 Ver partidos de playoffs' +
+  if(po) html += '<details class="po-plegado"><summary>🏆 Ver partidos de la eliminatoria' +
                  '<span>Del lunes 2 al sábado 21 de noviembre</span></summary>' + po + '</details>';
 
   /* Primero esta semana y las que vienen, en orden; luego las que ya se
@@ -5721,7 +5728,7 @@ function renderRol(){
 }
 
 /* Los playoffs en el Rol de Partidos (Mauricio, 9 oct 2026: "agrega el rol
-   de playoffs también a rol de partidos, pon el lugar en la tabla").
+   de la eliminatoria también a rol de partidos, pon el lugar en la tabla").
 
    Cada lado dice el LUGAR ("1º lugar") y, abajo y en chiquito, quién lo
    ocupa hoy, porque la temporada todavía no cierra. No se escriben en la
@@ -5748,9 +5755,9 @@ function playoffsEnRol(cat){
 
   /* Mismo orden que el resto del rol: lo más reciente primero. */
   const bloques = [
-    { tit: "Playoffs · Finales",       desde: "2026-11-13", hasta: "9999" },
-    { tit: "Playoffs · Semifinales",   desde: "2026-11-08", hasta: "2026-11-13" },
-    { tit: "Playoffs · Primera ronda", desde: "0000", hasta: "2026-11-08" }
+    { tit: "Eliminatoria · Finales",       desde: "2026-11-13", hasta: "9999" },
+    { tit: "Eliminatoria · Semifinales",   desde: "2026-11-08", hasta: "2026-11-13" },
+    { tit: "Eliminatoria · Primera ronda", desde: "0000", hasta: "2026-11-08" }
   ];
   const lado = function(lugar, c, ya){
     if(ya && typeof lugar !== "number"){
@@ -5777,7 +5784,7 @@ function playoffsEnRol(cat){
           '<span>' + p.cat + ' · ' + p.ronda + '</span></div>' +
         '<div class="match-row">' + lado(p.a, p.cat, llego(p, "a")) + '</div>' +
         '<div class="match-row">' + lado(p.b, p.cat, llego(p, "b")) + '</div>' +
-        '<span class="badge po-rol-badge">Playoffs</span>' +
+        '<span class="badge po-rol-badge">Eliminatoria</span>' +
       '</div>';
     });
     html += '</div>';
@@ -5792,7 +5799,7 @@ function computeStandings(resultados){
   /* Solo temporada regular. Los playoffs también caen en Resultados y sin este
      corte moverían la Tabla General y el orden de los cruces femeniles. */
   const fuente = (resultados || RESULTADOS)
-    .filter(m => String(m.fecha || "") < "2026-11-02");
+    .filter(m => !esDePlayoffs(m.fecha));
   const teams = {};
   function ensure(name){
     if(!teams[name]) teams[name] = {equipo:name, pj:0, pg:0, pp:0, pf:0, pc:0};
@@ -5850,10 +5857,10 @@ function movimientoDeEquipo(equipo, ahoraTodos, filtro){
   const suyos = RESULTADOS.filter(m => m.local === equipo || m.visitante === equipo)
                           .map(fechaDeResultado).filter(Boolean)
                           /* Solo temporada regular: la tabla ya no suma
-                             playoffs, y con la fecha de un partido de playoffs
+                             playoffs, y con la fecha de un partido de la eliminatoria
                              se comparaba la tabla final contra sí misma y
                              todos los equipos salían sin movimiento. */
-                          .filter(f => f < "2026-11-02");
+                          .filter(f => !esDePlayoffs(f));
   if(!suyos.length) return { signo: "=", clase: "igual", dice: "Sin partidos con fecha" };
 
   const ultima = suyos.sort()[suyos.length - 1];
@@ -5909,7 +5916,7 @@ function tablaPosicionesHTML(standings, filtro, letras){
 function leyendaPlayoffsHTML(cats){
   const hayRep = cats.filter(c => PLAYOFFS_CUADRO[c]).some(c => PLAYOFFS_CUADRO[c].repechaje.length);
   return `<div class="leyenda-po">
-    <span><b class="letra-po letra-x">x</b> Clasificado a playoffs${hayRep ? " (con pase directo, donde hay repechaje)" : ""}</span>
+    <span><b class="letra-po letra-x">x</b> Clasificado a la eliminatoria${hayRep ? " (con pase directo, donde hay repechaje)" : ""}</span>
     ${hayRep ? `<span><b class="letra-po letra-r">r</b> Asegura por lo menos el repechaje</span>` : ""}
     <span><b class="letra-po letra-o">o</b> Eliminado</span>
     <em>La letra sale cuando ya es seguro, aunque pierda todo lo que le queda. Sin letra: todavía se puede mover.</em>
@@ -5965,7 +5972,7 @@ function computeRachas(categoria){
     categoriaDeEquipo(m.local) === cat || categoriaDeEquipo(m.visitante) === cat;
   /* Solo temporada regular, igual que la tabla y el Ranking. */
   const partidos = RESULTADOS.filter(esDeLaCat)
-    .filter(m => String(m.fecha || "") < "2026-11-02");
+    .filter(m => !esDePlayoffs(m.fecha));
 
   const bitacora = {};
   partidos.forEach(m=>{
@@ -6118,7 +6125,7 @@ function computeRachasJugadores(categoria){
 
   const filas = ESTADISTICAS.filter(e=>{
     /* Solo temporada regular, igual que el Ranking. */
-    if(String(e.fecha || "") >= "2026-11-02") return false;
+    if(esDePlayoffs(e.fecha)) return false;
     if(cat === "general") return true;
     const c = String(e.categoria || "").trim() || categoriaDeEquipo(e.equipo);
     return c === cat;
@@ -6298,7 +6305,7 @@ function anotadores(categoria){
   ESTADISTICAS.forEach(e=>{
     /* Solo temporada regular (Mauricio, 30 oct): si sumaran los playoffs, quien
        avanza juega más partidos y le gana al eliminado sin anotar más por partido. */
-    if(String(e.fecha || "") >= "2026-11-02") return;
+    if(esDePlayoffs(e.fecha)) return;
     const cat = String(e.categoria || "").trim() || categoriaDeEquipo(e.equipo);
     if(categoria && categoria !== "general" && cat !== categoria) return;
     const clave = e.equipo + "|" + e.jugador;
@@ -6567,58 +6574,7 @@ const PO_AVANZO = {
 /* Finales el sábado 21 de noviembre y no el 14: el 14 al 16 es puente por
    el Día de la Revolución (lunes 16). Lo decidió Mauricio el 9 de octubre;
    todo lo demás se quedó igual y la semana del 16 queda de colchón. */
-const PLAYOFFS_CUADRO = {
-  "Varonil A": {
-    lugares: 8,
-    dice: "Pasan los 8 primeros de la tabla.",
-    repechaje: [],
-    izq: { r1: [ { ronda:"Cuartos", a:1, b:8, f:"2026-11-04", h:"21:10" },
-                 { ronda:"Cuartos", a:4, b:5, f:"2026-11-05", h:"22:10" } ],
-           r2:   { ronda:"Semifinal", a:PO_AVANZO.mejor, b:PO_AVANZO.peor, f:"2026-11-09", h:"21:10" } },
-    der: { r1: [ { ronda:"Cuartos", a:2, b:7, f:"2026-11-04", h:"22:10" },
-                 { ronda:"Cuartos", a:3, b:6, f:"2026-11-02", h:"22:10" } ],
-           r2:   { ronda:"Semifinal", a:PO_AVANZO.seg, b:PO_AVANZO.ter, f:"2026-11-09", h:"22:10" } },
-    final: { f:"2026-11-21", h:"13:10" }
-  },
-  "Femenil A": {
-    lugares: 6,
-    dice: "El 1º y el 2º pasan directo a semifinal. El 3º vs 6º y el 4º vs 5º se juegan los otros dos lugares en el repechaje.",
-    repechaje: [ { ronda:"Repechaje", a:3, b:6, f:"2026-11-02", h:"20:10" },
-                 { ronda:"Repechaje", a:4, b:5, f:"2026-11-04", h:"20:10" } ],
-    izq: { r1: [], r2: { ronda:"Semifinal", a:1, b:"Ganador del repechaje con peor lugar", f:"2026-11-09", h:"20:10" } },
-    der: { r1: [], r2: { ronda:"Semifinal", a:2, b:"Ganador del repechaje con mejor lugar", f:"2026-11-11", h:"20:10" } },
-    final: { f:"2026-11-21", h:"14:10" }
-  },
-  "Varonil B": {
-    lugares: 10,
-    dice: "Los 6 primeros pasan directo a cuartos. El 7º vs 10º y el 8º vs 9º se juegan los otros dos lugares en el repechaje.",
-    /* Los ganadores del repechaje no tienen rival fijo: siempre el mejor
-       lugar contra el peor. Si gana el 10º, el 10º va contra el 1º. Antes
-       decía "1º vs ganador de 8º vs 9º", y eso le daba al 1º un rival más
-       fuerte que al 2º si avanzaba el 10º (Mauricio, 9 oct). */
-    repechaje: [ { ronda:"Repechaje", a:8, b:9,  f:"2026-11-03", h:"21:10" },
-                 { ronda:"Repechaje", a:7, b:10, f:"2026-11-03", h:"22:10" } ],
-    izq: { r1: [ { ronda:"Cuartos", a:1, b:"Ganador del repechaje con peor lugar", f:"2026-11-07", h:"12:10" },
-                 { ronda:"Cuartos", a:4, b:5, f:"2026-11-07", h:"15:10" } ],
-           r2:   { ronda:"Semifinal", a:PO_AVANZO.mejor, b:PO_AVANZO.peor, f:"2026-11-11", h:"21:10" } },
-    der: { r1: [ { ronda:"Cuartos", a:2, b:"Ganador del repechaje con mejor lugar", f:"2026-11-07", h:"13:10" },
-                 { ronda:"Cuartos", a:3, b:6, f:"2026-11-07", h:"14:10" } ],
-           r2:   { ronda:"Semifinal", a:PO_AVANZO.seg, b:PO_AVANZO.ter, f:"2026-11-10", h:"22:10" } },
-    final: { f:"2026-11-21", h:"15:10" }
-  },
-  "Femenil B": {
-    lugares: 8,
-    dice: "Pasan las 8. Cuadro cerrado: 1º vs 8º, 2º vs 7º, 3º vs 6º y 4º vs 5º.",
-    repechaje: [],
-    izq: { r1: [ { ronda:"Cuartos", a:1, b:8, f:"2026-11-03", h:"20:10" },
-                 { ronda:"Cuartos", a:4, b:5, f:"2026-11-02", h:"21:10" } ],
-           r2:   { ronda:"Semifinal", a:PO_AVANZO.mejor, b:PO_AVANZO.peor, f:"2026-11-10", h:"20:10" } },
-    der: { r1: [ { ronda:"Cuartos", a:2, b:7, f:"2026-11-05", h:"20:10" },
-                 { ronda:"Cuartos", a:3, b:6, f:"2026-11-05", h:"21:10" } ],
-           r2:   { ronda:"Semifinal", a:PO_AVANZO.seg, b:PO_AVANZO.ter, f:"2026-11-10", h:"21:10" } },
-    final: { f:"2026-11-21", h:"12:10" }
-  }
-};
+const PLAYOFFS_CUADRO = {};
 
 /* Los lugares YA CERRADOS (30 oct 2026). Varonil A terminó y Varonil B solo
    espera el default de KOOL AIDERS vs LENUTS, que no mueve a nadie del 1º al
@@ -6626,18 +6582,7 @@ const PLAYOFFS_CUADRO = {
    playoffs, la tabla ya no debe poder cambiar quién es quién. Femenil NO va
    aquí hasta que termine el sábado 31: Mauricio pidió solo lugar y horario,
    porque los cruces todavía se pueden mover. */
-const PO_SEMBRADOS = {
-  "Varonil A": ["COSMONAUTICOS","LECHERAS","WE THE SOUTH","2K ELITE",
-                "GLORIOUS KINGS","SEMENTEROS","ORLANDO MAGIC","SWISH KEBABS"],
-  "Varonil B": ["KOOL AIDERS","BIG DOGS","THE BONERS","HOT GOOFYS","LIMONES",
-                "CORDILLEROS","WILDCATS","LOS CANGREJOS DE SANTIAGO","CHINOLAS",
-                "P & THE DIDDIES"],
-  /* Cerrados el sáb 31 oct. MAMBAS 1º y UNOS 2º: empataron 6-2 y decide la
-     diferencia de puntos (+135 contra +66). */
-  "Femenil A": ["ALWAYS BLUE","FEVER","EX UDEM","BEETLES","EXBORREGUITAS","EX BEAVERS"],
-  "Femenil B": ["MAMBAS","UNOS","JOE’S","WOLVES","PANTHERS","MAVERICKS","COMEBACKS",
-                "PINK PANTHERS"]
-};
+const PO_SEMBRADOS = {};
 function poSembrado(lugar, cat){
   const lista = PO_SEMBRADOS[cat];
   return (lista && typeof lugar === "number" && lista[lugar - 1]) || "";
@@ -6648,7 +6593,7 @@ function playoffYaEnRol(p){
   return ROL.some(m => m.fecha === p.f && String(m.hora).slice(0, 5) === p.h);
 }
 /* Próximos partidos del Inicio (Mauricio, 30 oct 2026): "ya pon todas las
-   fechas de los playoffs". Salen solo en pantalla, no en el Sheet, porque
+   fechas de la eliminatoria". Salen solo en pantalla, no en el Sheet, porque
    los recordatorios y la hoja digital necesitan equipos de verdad. */
 function playoffsParaInicio(){
   poResolverTodas();
@@ -6743,7 +6688,7 @@ function poResolver(cat, tabla){
   const conLugar = function(n){ return n ? { nombre: n, lugar: lugarDe(n) } : null; };
   const resultado = function(x, y){
     return RESULTADOS.find(function(r){
-      if(String(r.fecha || "") < "2026-11-02") return false;
+      if(!esDePlayoffs(r.fecha)) return false;
       const l = normalizar(r.local), v = normalizar(r.visitante);
       return (l === normalizar(x) && v === normalizar(y)) || (l === normalizar(y) && v === normalizar(x));
     });
@@ -6981,7 +6926,7 @@ function asegurados(tabla, cat){
    pase directo cuando hay repechaje; sin repechaje, basta con entrar.
 
    Las letras van en la Tabla de Posiciones, que es donde se consulta eso.
-   La ventanita de Playoffs es nada más para verlo rápido y no las lleva
+   La ventanita de Eliminatoria es nada más para verlo rápido y no las lleva
    (Mauricio, 9 oct). Devuelve una función equipo → letra. */
 function zonasDeCategoria(cat){
   const c = PLAYOFFS_CUADRO[cat];
@@ -7021,7 +6966,7 @@ function tablaDeCategoriaHTML(cat){
       '<span class="po-f-rec">' + t.pg + '-' + t.pp + '</span></div>';
   };
   const columnas = [];
-  columnas.push({ titulo: z.conRep ? "Pase directo" : "Playoffs", zona: "directo", de: 0, a: z.directos });
+  columnas.push({ titulo: z.conRep ? "Pase directo" : "Eliminatoria", zona: "directo", de: 0, a: z.directos });
   if(z.conRep) columnas.push({ titulo: "Repechaje", zona: "repechaje", de: z.directos, a: z.lugares });
   if(tabla.length > z.lugares) columnas.push({ titulo: "Fuera", zona: "fuera", de: z.lugares, a: tabla.length });
 
@@ -7081,10 +7026,10 @@ function partidosDePlayoffs(){
    partidos de esa categoría, conserva la última ronda de antes de esa fecha. */
 function rondaDePartido(m){
   const fecha = String(m.fecha || "").slice(0, 10);
-  if(fecha < "2026-11-02") return "";
+  if(!esDePlayoffs(fecha)) return "";
   const cat = m.categoria || categoriaDeEquipo(m.local) || categoriaDeEquipo(m.visitante);
   const suyos = partidosDePlayoffs().filter(p => p.cat === cat);
-  if(!suyos.length) return "";
+  if(!suyos.length) return "Eliminatoria";
   const hasta = suyos.filter(p => p.f <= fecha);
   return (hasta.length ? hasta[hasta.length - 1] : suyos[0]).ronda;
 }
@@ -7110,17 +7055,15 @@ const PO_SEMIS = {
 function renderPlayoffs(){
   const el = document.getElementById("view-playoffs");
   const cat = CAT_VISTA["playoffs"];
-  let html = '<div class="section-heading">Playoffs<span class="line"></span></div>' +
+  let html = '<div class="section-heading">Eliminatoria<span class="line"></span></div>' +
              botonesCategoria("playoffs");
 
-  html += '<div class="playoffs-note"><strong>Cruces definidos.</strong> ' +
-          'La temporada regular terminó el sábado 31 de octubre. Los playoffs ' +
-          'van del lunes 2 al sábado 21 de noviembre, día de las cuatro finales.</div>';
+  html += '<div class="playoffs-note">El domingo son las semifinales y finales. Los cruces salen aquí al terminar los grupos.</div>';
 
   const cats = (cat === "general") ? CATS_ROL : [cat];
   const cuadros = cats.map(cuadroDeCategoria).filter(Boolean).join("");
   if(!cuadros){
-    el.innerHTML = html + '<div class="empty-state">Todavía no hay resultados para armar los cuadros.</div>';
+    el.innerHTML = html + '<div class="empty-state">Todavía no hay cruces.</div>';
     return;
   }
   /* Lo pidió Mauricio: el aviso de cómo se arman las semis va ABAJO de los
@@ -7177,6 +7120,9 @@ function renderConcentrado(){
    Del tabulador también salen "TEMPORADA" (el resto de la temporada: activa
    hasta la final) y "DEFINITIVA" (no vuelve a jugar: activa siempre). */
 const SANCIONES_REPORTE_DESDE = "2026-10-21";
+/* La última final. Una sanción "TEMPORADA" de antes se acaba ahí; una puesta
+   después es de la temporada que sigue y continúa activa. Sin esto, en enero
+   2027 nadie podía quedar suspendido el resto de la temporada. */
 const SANCIONES_FIN_TEMPORADA = "2026-11-21";
 
 function fechaSancionISO(v){
@@ -7206,7 +7152,7 @@ function estadoSancion(s, resultados, hoy){
     const d = new Date();
     const h = hoy || (d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2));
     return { yaPaso, dictaminada: true, partidos: p, cumplidos: 0, faltan: null,
-             activa: p === "DEFINITIVA" || h <= SANCIONES_FIN_TEMPORADA, texto: textoDeSancion(p) };
+             activa: p === "DEFINITIVA" || h <= SANCIONES_FIN_TEMPORADA || fecha > SANCIONES_FIN_TEMPORADA, texto: textoDeSancion(p) };
   }
   const partidos = Number(p);
   if(isNaN(partidos)) return nada;
@@ -7326,7 +7272,7 @@ function construirReglamentoHTML(o){
 <p>El partido por default se contabiliza como un partido normal, con marcador 20-0, para efectos de la tabla de posiciones.</p>
 <p>Además, al equipo que pierde por default se le quitará uno de sus partidos restantes, y ese partido se le asignará al equipo que sí se presentó, para que este juegue el total de partidos de la temporada. El equipo que perdió por default jugará un partido menos y su récord quedará sobre un partido menos; por ejemplo, en una temporada de 8 partidos, su récord será sobre 7, contando la derrota por default.</p>
 <p>A todos los integrantes del equipo ganador por default se les marcará el partido como jugado; no así a los integrantes del equipo perdedor.</p>
-<p>En los partidos de playoffs no habrá reprogramaciones, a menos que el Consejo Directivo de la Copa de Basquet decida lo contrario.</p>
+<p>En los partidos de la eliminatoria no habrá reprogramaciones, a menos que el Consejo Directivo de la Copa de Basquet decida lo contrario.</p>
 <h5 class="reglamento-h3">3.1 Reprogramación por causa de fuerza mayor</h5>
 <p>Habrá reprogramación necesaria cuando exista algún suceso, dentro o fuera del gimnasio, de causa mayor, como lluvia intensa o condiciones de inseguridad vial.</p>
 <p>También se reprogramará el partido si el gimnasio sufre algún percance que haga inviable su realización.</p>
@@ -7365,9 +7311,9 @@ function construirReglamentoHTML(o){
 <p>Si los equipos no se enfrentaron entre sí, se definirá por quien tenga mayor cantidad de puntos a favor.</p>
 <p>Si se enfrentaron más de una vez, se definirá por quien tenga mayor cantidad de puntos a favor en esos partidos entre sí.</p>
 
-<h4 class="reglamento-h2">8. Playoffs</h4>
-<p>Cada integrante del equipo deberá jugar al menos dos partidos de temporada regular para ser elegible en los playoffs. En caso de que algún integrante no cumpla con el mínimo de dos partidos, no podrá participar en los playoffs.</p>
-<p>Para revisar el caso de un integrante en específico, el capitán deberá notificar al Consejo al menos una semana antes del inicio de los playoffs.</p>
+<h4 class="reglamento-h2">8. Eliminatoria</h4>
+<p>Cada integrante del equipo deberá jugar al menos dos partidos de temporada regular para ser elegible en la eliminatoria. En caso de que algún integrante no cumpla con el mínimo de dos partidos, no podrá participar en la eliminatoria.</p>
+<p>Para revisar el caso de un integrante en específico, el capitán deberá notificar al Consejo al menos una semana antes del inicio de la eliminatoria.</p>
 
 <h4 class="reglamento-h2">9. Ascender de categoría</h4>
 <p>No ascienden si: los equipos campeones de la categoría B no se refuerzan.</p>
@@ -7378,7 +7324,7 @@ function construirReglamentoHTML(o){
 <p>Para ser opción de MVP de Temporada Regular, el jugador deberá haber jugado al menos cuatro partidos de la temporada regular.</p>
 
 <h4 class="reglamento-h2">11. Transmisiones de los partidos</h4>
-<p>Los partidos de la temporada regular y los playoffs serán transmitidos y publicados a través de nuestro canal de YouTube.</p>
+<p>Los partidos de la temporada regular y la eliminatoria serán transmitidos y publicados a través de nuestro canal de YouTube.</p>
 <p>En caso de que la transmisión no se pueda llevar a cabo, el partido se grabará con celular y el video se compartirá a los equipos por WhatsApp.</p>
 
 <h4 class="reglamento-h2">12. Consejo Directivo de la Copa de Basquet</h4>
@@ -7412,7 +7358,7 @@ function construirReglamentoHTML(o){
 <p>No se puede consumir alcohol ni sustancias ilegales dentro de las instalaciones. El comportamiento de jugadores, coach y porra debe apegarse en todo momento a los lineamientos de conducta social establecidos en este reglamento.</p>
 
 <h3 class="reglamento-h1">II. Administrativo</h3>
-<p>La cuota de inscripción incluye arbitrajes de temporada regular y playoffs.</p>
+<p>La cuota de inscripción incluye arbitrajes de temporada regular y eliminatoria.</p>
 <p style="font-weight:700;margin-bottom:4px;">Formas de pago</p>
 <ul class="reglamento-list"><li>Forma 1: liquidando antes del primer partido, $${o.forma1.toLocaleString('es-MX')} MXN.</li><li>Forma 2: liquidando después del primer partido y antes del tercero, $${o.forma2.toLocaleString('es-MX')} MXN.</li></ul>
 <p>Si se elige la forma 2, antes del primer y del segundo partido deberá abonarse un mínimo de $1,500 MXN por partido.</p>
@@ -8101,7 +8047,7 @@ function cerrarHorarios(){
    Desde la Temporada Enero 2027 el precio es IGUAL en varonil y femenil y
    solo hay dos formas (Mauricio, 23 nov 2026): $9,000 liquidando antes del
    primer partido, $9,500 antes del tercero; si no, el equipo se da de baja.
-   Incluye arbitrajes de temporada regular y playoffs (la mesa no se
+   Incluye arbitrajes de temporada regular y eliminatoria (la mesa no se
    menciona: Mauricio, 30 nov 2026; la misma frase va en el reglamento, la
    reinscripción y los correos del .gs). Aquí va el precio
    general: los descuentos de campeón y de equipo fiel los ve cada capitán
@@ -9589,7 +9535,7 @@ function reiCuotaHTML(c){
   /* word-break normal: .rei-link parte los links donde sea y aquí cortaba
      las palabras a la mitad ("tamb-ién"). */
   return `<div class="rei-link" style="margin:4px 0 16px;word-break:normal;">Tu inscripción: <b>${reiPesos(c.pronto)}</b> si liquidas antes de tu primer partido,
-    o <b>${reiPesos(c.normal)}</b> antes del tercero. Incluye arbitrajes de temporada regular y playoffs.</div>`;
+    o <b>${reiPesos(c.normal)}</b> antes del tercero. Incluye arbitrajes de temporada regular y eliminatoria.</div>`;
 }
 
 function reiListo(equipo, codigo, cuotas){
