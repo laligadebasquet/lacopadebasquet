@@ -3138,7 +3138,7 @@
     <div class="prox-linea"></div>
     <div class="prox-titulo"><b id="proxTitulo" style="font-weight:inherit;">PRÓXIMAMENTE<br></b><span>EDICIÓN FEBRERO</span></div>
     <div class="prox-fecha">Sábado 20 y domingo 21 de febrero · Varonil y femenil</div>
-    <div class="prox-fecha">Categoría 2009 - 2012 · máximo 2 jugadores 2008 por equipo</div>
+    <div class="prox-fecha">Juvenil B: 2009 - 2010 · Juvenil C: 2011 - 2012</div>
     <!-- Solo con CONFIG.inscripcionEnPortada (30 nov 2026): se prende cuando
          Mauricio termine sus pruebas. -->
     <a class="prox-btn" id="proxInscribe" href="?view=inscripcion" hidden>INSCRIPCIONES ABIERTAS</a>
@@ -3370,8 +3370,12 @@ const CONFIG = {
   // Es lo que permite que los formularios de inscripción escriban al Google Sheet.
   appsScriptUrl: "https://script.google.com/macros/s/AKfycbwJj0Fxk3F0aUHW4wMB2ltxV0dW7KtIioNYxLDgD2inUoS0ahvrGrfCLOkzp3YkSx3r/exec",  // Web App de la COPA (su propio Sheet, 9 dic 2026). Nunca la de la copa.
   // Categorías que se ofrecen en los formularios de inscripción.
-  // Categoría única por ahora (Mauricio, 9 dic 2026): nacidos 2009-2012.
-  categorias: ["Varonil", "Femenil"],
+  // Dos categorías por año de nacimiento, cada una varonil y femenil
+  // (Mauricio, 14 dic 2026). Van con el mismo nombre que COPA_CATEGORIAS_
+  // en el Apps Script de la copa: el servidor rechaza cualquier otro.
+  categorias: ["Juvenil B Varonil", "Juvenil B Femenil", "Juvenil C Varonil", "Juvenil C Femenil"],
+  // Los de 2011 y 2012 pueden subir a Juvenil B, pero no al revés.
+  aniosPorCategoria: { "Juvenil B": [2009, 2010, 2011, 2012], "Juvenil C": [2011, 2012] },
   // Dirección del gimnasio/sede, se muestra en la pestaña Información > Dónde Estamos.
   direccion: "Jaguares Monterrey",
   // Link directo a Google Maps (más preciso que una búsqueda por texto).
@@ -7347,9 +7351,9 @@ function construirReglamentoHTML(o){
 
 <h4 class="reglamento-h2">6. Participación de integrantes por categoría</h4>
 <p>Categorías: Femenil A y B, Varonil A y B.</p>
-<p>En las categorías B solamente podrán participar dos jugadores de categoría A.</p>
-<p>Si algún integrante es de categoría A pero no participa en el equipo de categoría A y lo hace en el de categoría B, el integrante no podrá continuar su participación en caso de que el equipo ya cuente con dos jugadores de categoría A.</p>
-<p>El Consejo Directivo de la Copa de Basquet tiene la autoridad de determinar si un integrante es categoría A o B.</p>
+<p>En las categorías B, cada equipo podrá inscribir hasta tres jugadores de categoría A, pero solamente podrán participar dos de ellos en un mismo partido.</p>
+<p>Si se detecta que participaron los tres en un mismo partido, el equipo perderá el partido por default, 20-0. En este caso no se paga multa y no cuenta para la baja del torneo por dos partidos por default.</p>
+<p>El Consejo Directivo de la Copa de Basquet tiene la autoridad de determinar si un integrante es categoría A o B. Antes de que empiece la temporada se definirá la categoría de cada jugador; si no se conoce a alguno, se definirá después de su primer partido.</p>
 
 <h4 class="reglamento-h2">7. Sistema de competencia</h4>
 <p>Sujeto al número de equipos inscritos.</p>
@@ -8053,7 +8057,7 @@ function tarjetaCredencial(c){
    solo la letra de nivel (A/B), tal como lo pidió Mauricio para el frente
    de la credencial. */
 function categoriaCorta(categoria){
-  return (categoria || "").replace(/^(Varonil|Femenil)\s*/i, "").trim();
+  return (categoria || "").replace(/Juvenil|Varonil|Femenil/gi, "").trim();
 }
 
 /* Credencial de ejemplo (modal desde "Alta de Jugador"): mismo diseño que la
@@ -8165,7 +8169,6 @@ function abrirPagos(catForzada){
     '<div class="pagos-reglas"><ul>' +
       '<li>Se paga <b>al inscribirse</b>: el lugar del equipo queda apartado cuando recibimos el pago.</li>' +
       '<li>Mínimo <b>8 jugadores</b> pagados por equipo.</li>' +
-      '<li>Cupo de <b>12 equipos por rama</b>.</li>' +
     '</ul></div>' +
     '<p class="pagos-titulo">Dónde pagar</p>' +
     '<div class="pagos-metodo">' +
@@ -10007,40 +10010,23 @@ function formEquipoHTML(){
       </div>
       <div class="insc-fila">
         <div class="insc-campo">
-          <label for="iEqCapitan">Capitán <span class="req">*</span></label>
+          <label for="iEqCapitan">Coach <span class="req">*</span></label>
           <input type="text" id="iEqCapitan" maxlength="60" placeholder="Nombre" autocomplete="off">
         </div>
         <div class="insc-campo">
-          <label for="iEqTelCapitan">Teléfono del capitán <span class="req">*</span></label>
+          <label for="iEqTelCapitan">Teléfono del coach <span class="req">*</span></label>
           <input type="tel" id="iEqTelCapitan" maxlength="20" placeholder="10 dígitos" autocomplete="off">
         </div>
       </div>
-      <div class="insc-fila">
-        <div class="insc-campo">
-          <label for="iEqSub">Sub-capitán <span class="req">*</span></label>
-          <input type="text" id="iEqSub" maxlength="60" placeholder="Nombre" autocomplete="off">
-        </div>
-        <div class="insc-campo">
-          <label for="iEqTelSub">Teléfono del sub-capitán <span class="req">*</span></label>
-          <input type="tel" id="iEqTelSub" maxlength="20" placeholder="10 dígitos" autocomplete="off">
-        </div>
-      </div>
       <div class="insc-campo">
-        <label for="iEqCorreo">Correo de contacto <span class="req">*</span></label>
+        <label for="iEqCorreo">Correo del coach <span class="req">*</span></label>
         <input type="email" id="iEqCorreo" maxlength="80" placeholder="correo@ejemplo.com" autocomplete="off">
-      </div>
-      <div class="insc-campo">
-        <label>¿El equipo tiene jugadores menores de edad? <span class="req">*</span></label>
-        <div class="insc-toggle" id="iEqMenoresToggle">
-          <button type="button" data-val="si" onclick="seleccionarMenoresEquipo('si')">Sí</button>
-          <button type="button" data-val="no" onclick="seleccionarMenoresEquipo('no')">No</button>
-        </div>
       </div>
       <div class="insc-aviso">
         <label class="insc-aviso-check">
           <input type="checkbox" id="iEqReglamento">
-          <span>Acepto las condiciones de la copa: categoría 2009 - 2012 (máximo 2 jugadores
-            2008 por equipo) y $1,000 por jugador, mínimo 8 jugadores por equipo, que se pagan al inscribirse.
+          <span>Acepto las condiciones de la copa: Juvenil B es para nacidos en 2009 y 2010, Juvenil C
+            para nacidos en 2011 y 2012 (que también pueden jugar en Juvenil B). Son $1,000 por jugador, mínimo 8 jugadores por equipo, que se pagan al inscribirse.
             <span class="req">*</span></span>
         </label>
       </div>
@@ -10083,8 +10069,8 @@ function formJugadorHTML(){
     return `
     <div class="insc-form" style="text-align:center;">
       <p style="font-size:18px;font-weight:900;margin:0 0 10px;">Date de alta con el link de tu equipo</p>
-      <p class="insc-intro" style="margin:0 0 18px;">Cada equipo tiene su propio link. Pídeselo a tu capitán o a quien inscribió
-        al equipo, ábrelo y ahí mismo te das de alta.</p>
+      <p class="insc-intro" style="margin:0 0 18px;">Cada equipo tiene su propio link. Pídeselo a tu coach,
+        ábrelo y ahí mismo te das de alta.</p>
       <p style="margin:0;"><a class="insc-wa" href="https://wa.me/528117817451" target="_blank" rel="noopener">¿No lo tienes? Escríbenos al 81 1781 7451</a></p>
     </div>`;
   }
@@ -10379,7 +10365,7 @@ async function verificarCodigoEquipoUI(){
   }catch(err){
     ayuda.className = "ayuda ayuda-err";
     /* Si lo que falló fue la conexión no se le echa la culpa al link. */
-    ayuda.textContent = /v[aá]lid/i.test(err.message) ? "Ese link no es válido. Pídele a tu capitán el link del equipo."
+    ayuda.textContent = /v[aá]lid/i.test(err.message) ? "Ese link no es válido. Pídele a tu coach el link del equipo."
       : "No pudimos revisar tu equipo. Revisa tu internet y vuelve a abrir el link.";
   }
 }
@@ -10406,13 +10392,13 @@ function mostrarCodigoEquipoInsc(nombreEquipo, codigo, tieneMenores){
       <span id="iEqLink" style="font-size:13px;word-break:break-all;margin:6px 0 10px;">${reiEsc(link)}</span>
       <button type="button" class="insc-codigo-copiar" onclick="copiarCodigoEquipo('${reiEsc(link)}', this)">📋 Copiar link</button>
       <a class="insc-btn" style="display:block;text-align:center;text-decoration:none;margin:10px 0;" href="https://wa.me/?text=${encodeURIComponent(textoLink)}" target="_blank" rel="noopener">MANDAR POR WHATSAPP</a>
-      <span class="insc-codigo-nota">Mándaselo a tu equipo. Cada jugador lo abre y se da de alta; tú también.
+      <span class="insc-codigo-nota">Mándaselo a tus jugadores: cada uno lo abre y se da de alta.
         Guárdalo: si lo pierden, pídeselo al organizador.</span>
     </div>` : "";
   const avisoMenores = tieneMenores === "si" ? `
     <div class="insc-aviso-menores">
       <p class="insc-aviso-menores-titulo">⚠️ Jugadores menores de edad</p>
-      <p class="insc-aviso-menores-texto">Para los jugadores de entre 15 y 17 años con once meses, el procedimiento será el siguiente: un padre o tutor deberá llenar la sección de Alta de menor de edad; posterior a esto, el jugador deberá darse de alta en la plataforma.</p>
+      <p class="insc-aviso-menores-texto">Al poner su fecha de nacimiento, el formulario les pide el nombre de su papá, mamá o tutor, fotos de su INE por los dos lados y aceptar la carta responsiva. Que lo llenen junto con él o ella.</p>
     </div>` : "";
   m.innerHTML =
     `<div class="insc-bienvenidos">BIENVENIDOS<br><strong>${nombreEquipo.toUpperCase()}</strong></div>` +
@@ -10590,17 +10576,13 @@ async function enviarInscripcionEquipo(){
   const categoria  = document.getElementById("iEqCategoria").value;
   const capitan    = document.getElementById("iEqCapitan").value.trim();
   const telCapitan = document.getElementById("iEqTelCapitan").value.trim();
-  const subCapitan = document.getElementById("iEqSub").value.trim();
-  const telSub     = document.getElementById("iEqTelSub").value.trim();
   let correo       = document.getElementById("iEqCorreo").value.trim();
 
   if(!nombre)     return mostrarMsgInsc("iEqMsg","err","Escribe el nombre del equipo.");
   if(!categoria)  return mostrarMsgInsc("iEqMsg","err","Selecciona la categoría.");
-  if(!capitan)    return mostrarMsgInsc("iEqMsg","err","Escribe el nombre del capitán.");
-  if(!telCapitan) return mostrarMsgInsc("iEqMsg","err","Escribe el teléfono del capitán.");
-  if(!subCapitan) return mostrarMsgInsc("iEqMsg","err","Escribe el nombre del sub-capitán.");
-  if(!telSub)     return mostrarMsgInsc("iEqMsg","err","Escribe el teléfono del sub-capitán.");
-  if(!correo)     return mostrarMsgInsc("iEqMsg","err","Escribe el correo de contacto.");
+  if(!capitan)    return mostrarMsgInsc("iEqMsg","err","Escribe el nombre del coach.");
+  if(!telCapitan) return mostrarMsgInsc("iEqMsg","err","Escribe el teléfono del coach.");
+  if(!correo)     return mostrarMsgInsc("iEqMsg","err","Escribe el correo del coach.");
   if(!correoTieneFormatoValido(correo)) return mostrarMsgInsc("iEqMsg","err","Ese correo no parece válido. Revísalo bien.");
   // Error de dedo en el dominio (gmial.com, gmail.con...). Se pregunta, no
   // se corrige solo: puede ser el correo real de su trabajo.
@@ -10611,7 +10593,6 @@ async function enviarInscripcionEquipo(){
     document.getElementById("iEqCorreo").value = sugEq;
     correo = sugEq;
   }
-  if(!_menoresEquipo) return mostrarMsgInsc("iEqMsg","err","Indica si el equipo tiene jugadores menores de edad.");
   if(!document.getElementById("iEqReglamento").checked)
     return mostrarMsgInsc("iEqMsg","err","Para inscribir al equipo necesitas aceptar las condiciones de la copa.");
 
@@ -10629,17 +10610,16 @@ async function enviarInscripcionEquipo(){
       action: "inscribirEquipo",
       nombreEquipo: nombre, categoria,
       capitan, telCapitan,
-      subCapitan, telSubCapitan: telSub,
       correo,
-      menoresEdad: _menoresEquipo === "si" ? "Sí" : "No",
+      menoresEdad: "Sí",
       reglamentoAceptado: true
     });
     // Se refleja de inmediato en la página para que puedan dar de alta jugadores.
     EQUIPOS.push({nombre, categoria, integrantes:0, estatus:"Pendiente"});
     if(!ROSTERS[nombre]) ROSTERS[nombre] = [];
     _cacheJugadoresQuery = null; _cacheJugadoresSet = null;
-    mostrarCodigoEquipoInsc(nombre, resp.codigo || "", _menoresEquipo);
-    ["iEqNombre","iEqCapitan","iEqTelCapitan","iEqSub","iEqTelSub","iEqCorreo"]
+    mostrarCodigoEquipoInsc(nombre, resp.codigo || "", "si");
+    ["iEqNombre","iEqCapitan","iEqTelCapitan","iEqCorreo"]
       .forEach(id=>document.getElementById(id).value = "");
     document.getElementById("iEqCategoria").value = "";
     sincronizarLinkPagos(); // el select quedó vacío → esconder FORMAS DE PAGO
@@ -10666,8 +10646,8 @@ async function enviarAltaJugador(){
   if(!apellido) return mostrarMsgInsc("iJgMsg","err","Escribe tu apellido.");
   if(!fechaNacimiento) return mostrarMsgInsc("iJgMsg","err","Escribe tu fecha de nacimiento.");
   const anioNac = Number(String(fechaNacimiento).slice(0, 4));
-  if(anioNac < 2008 || anioNac > 2012) return mostrarMsgInsc("iJgMsg","err",
-    "La categoría de la copa es de nacidos de 2009 a 2012 (y máximo 2 jugadores 2008 por equipo). Revisa tu fecha de nacimiento.");
+  if(anioNac < 2009 || anioNac > 2012) return mostrarMsgInsc("iJgMsg","err",
+    "La copa es para nacidos de 2009 a 2012. Revisa tu fecha de nacimiento.");
   if(!correo) return mostrarMsgInsc("iJgMsg","err","Escribe tu correo electrónico.");
   if(!correoTieneFormatoValido(correo)) return mostrarMsgInsc("iJgMsg","err","Ese correo no parece válido. Revísalo bien.");
   // Aquí importa el doble: a este correo se manda la credencial. Si está
@@ -10690,6 +10670,11 @@ async function enviarAltaJugador(){
       return mostrarMsgInsc("iJgMsg","err",document.getElementById("iJgCodigoAyuda").textContent);
     }
   }
+  // El año tiene que ser el de la categoría de SU equipo.
+  const juvenil = Object.keys(CONFIG.aniosPorCategoria).find(k => String(_equipoResuelto.categoria || "").startsWith(k));
+  if(juvenil && !CONFIG.aniosPorCategoria[juvenil].includes(anioNac)) return mostrarMsgInsc("iJgMsg","err",
+    String(_equipoResuelto.equipo).toUpperCase() + " está en " + juvenil + ", para nacidos en " +
+    CONFIG.aniosPorCategoria[juvenil].join(" y ") + ". Revisa tu fecha de nacimiento.");
   if(!_fotoJugador) return mostrarMsgInsc("iJgMsg","err","Falta tu foto: toma una selfie o sube una.");
   if(!document.getElementById("iJgAviso").checked)
     return mostrarMsgInsc("iJgMsg","err","Para darte de alta necesitas aceptar el aviso de privacidad y uso de imagen.");
