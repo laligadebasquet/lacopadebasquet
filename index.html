@@ -2815,6 +2815,8 @@
   .vivo-jug{grid-template-columns:1fr;gap:12px;}
 }
 </style>
+<script>document.documentElement.classList.add("copa-cargando");setTimeout(function(){document.documentElement.classList.remove("copa-cargando");},6000);</script>
+<style>html.copa-cargando{background:radial-gradient(130% 85% at 50% 8%,#3d78ff 0%,#1d4fd6 42%,#12379f 75%,#0b2470 100%) fixed;} html.copa-cargando body{background:transparent;} html.copa-cargando body > *{visibility:hidden !important;}</style>
 </head>
 <body>
 
@@ -3925,6 +3927,7 @@ async function init(){
   prepararTarjeta3x3();
   aplicarProximamente();
   aplicarDeepLink();
+  document.documentElement.classList.remove("copa-cargando");  // ya se decidió qué enseñar
 
   if(!CONFIG.leerEnVivo || !CONFIG.appsScriptUrl){
     document.getElementById("configNote").style.display = "block";
@@ -7470,7 +7473,7 @@ const REGLAMENTO_HTML = `
 
 <h4 class="reglamento-h2">3. Partidos por default</h4>
 <p>La copa se juega en un solo fin de semana, por lo que no hay reprogramaciones.</p>
-<p>El equipo que pierda por default perderá el partido 20-0, y así se contabiliza para efectos de la tabla de posiciones.</p>
+<p>El equipo que no se presente pierde 20-0, y así cuenta en la tabla de posiciones.</p>
 <p>A todos los integrantes del equipo que se presentó se les marcará el partido como jugado; a ningún integrante del equipo que no se presentó.</p>
 <h5 class="reglamento-h3">3.1 Causa de fuerza mayor</h5>
 <p>Si existe algún suceso de causa mayor, dentro o fuera del gimnasio, como lluvia intensa, condiciones de inseguridad vial o un percance que haga inviable el partido, el Consejo Directivo de La Copa de Basquet decidirá cuándo y dónde se juega.</p>
@@ -7482,7 +7485,7 @@ const REGLAMENTO_HTML = `
 <h4 class="reglamento-h2">5. Registro de equipo</h4>
 <p>El coach deberá inscribir al equipo en nuestra página www.lacopadebasquet.com. Los datos del coach son el contacto del equipo.</p>
 <p>Posterior a esto, al coach le aparecerá el link del equipo, que deberá compartir con sus jugadores. Con ese link, cada jugador se da de alta con su fecha de nacimiento, la talla y el número de su jersey, y es responsable de subir su información.</p>
-<p>Cada equipo puede tener un máximo de 12 jugadores, y paga un mínimo de 8.</p>
+<p>Cada equipo puede tener un máximo de 12 jugadores. Se recomienda un mínimo de 8; el equipo paga por los jugadores que tenga dados de alta.</p>
 <p>El último día para inscribir equipos y dar de alta jugadores es el viernes 12 de febrero de 2027. Después de esa fecha no se reciben altas.</p>
 <p>Si un jugador no aparece en la cédula, no podrá participar en el partido.</p>
 <p>Un jugador no puede jugar con dos equipos de la misma categoría. Un jugador de Juvenil C sí puede jugar, además, con un equipo de Juvenil B; en ese caso paga su inscripción en cada equipo.</p>
@@ -7525,7 +7528,7 @@ const REGLAMENTO_HTML = `
 <p>Cada jugador recibe el jersey reversible de la copa, con un lado azul y un lado rosa, y es con el que se juega.</p>
 <p>El equipo local juega con el lado azul y el equipo visitante con el lado rosa, según aparezcan en el rol.</p>
 <p>Si un integrante no porta el jersey de la copa del color que le toca, no podrá participar en el partido.</p>
-<p>Si dos integrantes tienen el mismo número, solo uno podrá participar.</p>
+<p>Cada jugador elige su número de jersey, de 0 a 99, al darse de alta. No puede haber dos jugadores del mismo equipo con el mismo número: si ya está tomado, la página le pide elegir otro.</p>
 <p>No se permite que un jugador en cancha salga y cambie el jersey con un jugador en banca.</p>
 <p>Se debe jugar con tenis deportivo.</p>
 <p>Se recomienda no usar aretes; queda a criterio de cada jugador.</p>
@@ -7541,8 +7544,14 @@ const REGLAMENTO_HTML = `
 <h4 class="reglamento-h2">15. Conducta fuera de cancha</h4>
 <p>No se puede consumir alcohol ni sustancias ilegales dentro de las instalaciones. El comportamiento de jugadores, coach y porra debe apegarse en todo momento a los lineamientos de conducta social establecidos en este reglamento.</p>
 
+<h4 class="reglamento-h2">16. Padres de familia y porra</h4>
+<p>Los padres de familia, familiares y acompañantes deben respetar en todo momento al cuerpo arbitral, a la mesa de control, al staff, al Consejo Directivo de La Copa de Basquet, a los jugadores y a los equipos contrarios y sus porras.</p>
+<p>No se permiten insultos, gritos ofensivos, amenazas ni gestos agresivos, dentro o fuera de la cancha.</p>
+<ul class="reglamento-list"><li>La primera vez: la persona no podrá asistir a ningún partido en lo que resta de esa copa.</li><li>Si reincide en una copa posterior: quedará vetada de cualquier copa o torneo de esta administración.</li></ul>
+<p>Si la persona no se retira cuando se le pida, el árbitro puede detener el partido hasta que lo haga.</p>
+
 <h3 class="reglamento-h1">II. Administrativo</h3>
-<p>La cuota es por jugador, con un mínimo de 8 jugadores pagados por equipo. Incluye jersey reversible, arbitrajes, transmisión de los partidos, premiación y estadísticas.</p>
+<p>La cuota es por jugador: cada equipo paga por los jugadores que tenga dados de alta. Incluye jersey reversible, arbitrajes, transmisión de los partidos, premiación y estadísticas.</p>
 <p style="font-weight:700;margin-bottom:4px;">Formas de pago</p>
 <ul class="reglamento-list"><li>Forma 1: pagando a más tardar el domingo 31 de enero de 2027, $800 MXN por jugador.</li><li>Forma 2: pagando del 1 al 14 de febrero de 2027, $1,000 MXN por jugador.</li></ul>
 <p>El domingo 14 de febrero es el último día de pago. Ningún equipo juega con adeudo.</p>
@@ -8293,7 +8302,7 @@ function abrirPagos(catForzada){
       }).join("") +
     '</div>' +
     '<div class="pagos-reglas"><ul>' +
-      '<li>Precio por jugador. Mínimo <b>8 jugadores</b> pagados por equipo.</li>' +
+      '<li>Precio por jugador: cada equipo paga por los jugadores que tenga dados de alta.</li>' +
       '<li>El <b>domingo 14 de febrero</b> es el último día de pago. Ningún equipo juega con adeudo.</li>' +
     '</ul></div>' +
     '<p class="pagos-titulo">Dónde pagar</p>' +
@@ -10219,6 +10228,11 @@ function formJugadorHTML(){
         <label for="iJgFechaNac">Fecha de nacimiento <span class="req">*</span></label>
         <input type="date" id="iJgFechaNac" autocomplete="off" onchange="actualizarBloqueMenor()">
       </div>
+      <div class="insc-campo">
+        <label for="iJgNumero">Número de jersey <span class="req">*</span></label>
+        <input type="text" id="iJgNumero" inputmode="numeric" maxlength="2" placeholder="De 0 a 99" autocomplete="off" oninput="this.value=this.value.replace(/[^0-9]/g,'');revisarNumeroJersey()">
+        <div class="ayuda" id="iJgNumeroAyuda"></div>
+      </div>
 
       <div class="insc-menor-block" id="iJgMenorBlock" style="display:none;">
         <p class="insc-menor-titulo">⚠️ Jugador menor de edad — Carta responsiva</p>
@@ -10469,6 +10483,17 @@ function quitarIne(lado){
    código que escribieron. */
 let _equipoResuelto = null;
 
+/* Números de jersey ya elegidos en el equipo, para avisar al teclear. */
+let _numerosTomados = [];
+function numeroJerseyTomado(n){ return n !== "" && _numerosTomados.some(x => Number(x) === Number(n)); }
+function revisarNumeroJersey(){
+  const n = document.getElementById("iJgNumero").value.trim();
+  const ayuda = document.getElementById("iJgNumeroAyuda");
+  const tomado = numeroJerseyTomado(n);
+  ayuda.className = tomado ? "ayuda ayuda-err" : "ayuda";
+  ayuda.textContent = tomado ? "El " + n + " ya lo tiene alguien de tu equipo. Elige otro." : "";
+}
+
 async function verificarCodigoEquipoUI(){
   const input = document.getElementById("iJgCodigo");
   const ayuda = document.getElementById("iJgCodigoAyuda");
@@ -10485,6 +10510,8 @@ async function verificarCodigoEquipoUI(){
   try{
     const data = await enviarAlSheet({action: "verificarCodigoEquipo", codigo});
     _equipoResuelto = {codigo, equipo: data.equipo, categoria: data.categoria};
+    _numerosTomados = (data.numerosOcupados || []).map(String);
+    revisarNumeroJersey();
     ayuda.textContent = "";
     bienvenida.style.display = "block";
     bienvenida.innerHTML = 'BIENVENIDO AL EQUIPO<br><strong>' + data.equipo.toUpperCase() + '</strong>';
@@ -10774,6 +10801,9 @@ async function enviarAltaJugador(){
   const anioNac = Number(String(fechaNacimiento).slice(0, 4));
   if(anioNac < 2009 || anioNac > 2012) return mostrarMsgInsc("iJgMsg","err",
     "La copa es para nacidos de 2009 a 2012. Revisa tu fecha de nacimiento.");
+  const numeroJersey = document.getElementById("iJgNumero").value.trim();
+  if(!/^\d{1,2}$/.test(numeroJersey)) return mostrarMsgInsc("iJgMsg","err","Escribe tu número de jersey, de 0 a 99.");
+  if(numeroJerseyTomado(numeroJersey)) return mostrarMsgInsc("iJgMsg","err","El " + numeroJersey + " ya lo tiene alguien de tu equipo. Elige otro.");
   if(!correo) return mostrarMsgInsc("iJgMsg","err","Escribe tu correo electrónico.");
   if(!correoTieneFormatoValido(correo)) return mostrarMsgInsc("iJgMsg","err","Ese correo no parece válido. Revísalo bien.");
   // Aquí importa el doble: a este correo se manda la credencial. Si está
@@ -10831,7 +10861,7 @@ async function enviarAltaJugador(){
     const data = await enviarAlSheet({
       action: "altaJugador",
       nombre: nombrePila, apellido, fechaNacimiento,
-      correo, celular, codigo, foto: _fotoJugador,
+      correo, celular, codigo, foto: _fotoJugador, numeroJersey,
       menorDeEdad,
       tutorNombre: menorDeEdad ? tutorNombre : "",
       cartaResponsivaAceptada: menorDeEdad ? true : false,
