@@ -14,15 +14,15 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<title>La Copa de Basquet | Jaguares Monterrey</title>
-<meta name="description" content="La Copa de Basquet · Edición Febrero · Sábado 20 y domingo 21 de febrero en Jaguares Monterrey. Varonil y femenil.">
+<title>La Copa de Basquet | Edición Febrero</title>
+<meta name="description" content="La Copa de Basquet · Edición Febrero · Sábado 20 y domingo 21 de febrero. Juvenil B y Juvenil C, varonil y femenil.">
 <meta property="og:title" content="La Copa de Basquet">
 <meta property="og:image" content="https://lacopadebasquet.com/logo.png">
 <meta name="theme-color" content="#1846c9">
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@700&family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   /* ============================================================
      IDENTIDAD DE MARCA — LA COPA DE BASQUET · GANTE SAN PEDRO
@@ -669,8 +669,7 @@
      z-index -1 y el body transparente: así queda detrás de todo sin
      tocar el position de nadie (las ventanas de pagos y horarios son
      fixed y se rompían). */
-  body.solo-form::before{content:"";position:fixed;inset:0;background:url(fondo_red.jpg) center/cover;
-    filter:invert(1) brightness(1.6) contrast(1.1) grayscale(1) blur(.6px);mix-blend-mode:screen;opacity:.35;pointer-events:none;z-index:-1;}
+  body.solo-form::before{content:"";position:fixed;inset:0;background:url(fondo_azul_web.jpg) center top/cover;pointer-events:none;z-index:-1;}
   body.solo-form header.topbar, body.solo-form #barraCel, body.solo-form #masHoja,
   body.solo-form #masFondo, body.solo-form #configNote,
   body.solo-form .instalar-tarjeta{display:none !important;}
@@ -703,8 +702,7 @@
   /* La red del flyer de Enero 2027 (Mauricio, 30 nov 2026): la misma foto y el
      mismo filtro de posts/temporada_enero_2027. Fija, para que en el celular no
      se corra con el texto. */
-  #proxPantalla::before{content:"";position:fixed;inset:0;background:url(fondo_red.jpg) center/cover;
-    filter:invert(1) brightness(1.6) contrast(1.1) grayscale(1) blur(.6px);mix-blend-mode:screen;opacity:.55;pointer-events:none;}
+  #proxPantalla::before{content:"";position:fixed;inset:0;background:url(fondo_azul_web.jpg) center top/cover;pointer-events:none;}
   .prox{position:relative;margin:auto;display:flex;flex-direction:column;align-items:center;text-align:center;padding:40px 20px;box-sizing:border-box;}
   .prox-logo{width:min(46vw,220px);aspect-ratio:1;position:relative;margin-bottom:34px;}
   /* Logo en alta (800 px, fondo transparente, de patrocinios/marca, 26 nov
@@ -725,6 +723,31 @@
   .prox-btn[hidden]{display:none;}
   .prox-pie{margin-top:34px;font-size:13px;opacity:.75;line-height:1.7;}
   .prox-pie a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px solid #f0338c;}
+  .prox{width:100%;max-width:480px;padding:30px 18px 34px;}
+  .prox-logo{width:min(20vw,80px);margin:26px 0 0;border-radius:50%;background:#0c2575;border:4px solid #fff;
+    box-shadow:inset 0 0 0 3px #f0338c,0 6px 14px rgba(5,15,60,.4);}
+  .prox-logo img{position:absolute;inset:13%;width:74%;height:74%;}
+  .prox-logo::before{display:none;}
+  h1.prox-liga{margin:0;font-size:clamp(22px,7vw,34px);letter-spacing:.04em;text-shadow:0 4px 12px rgba(5,15,60,.45);}
+  .prox-banda{position:relative;margin-top:22px;background:#f0338c;transform:rotate(-3deg);font-weight:900;
+    font-size:clamp(22px,7vw,32px);letter-spacing:.3em;line-height:1;padding:9px 16px 9px 26px;box-shadow:0 10px 18px rgba(5,15,60,.5);}
+  .prox-banda::after{content:"";position:absolute;left:6px;right:6px;top:4px;bottom:4px;border-top:1.5px dashed rgba(255,255,255,.6);border-bottom:1.5px dashed rgba(255,255,255,.6);}
+  .prox-fechas{position:relative;width:100%;margin-top:28px;padding-top:clamp(26px,7vw,36px);}
+  .prox-dia{position:absolute;top:0;transform:translateX(-50%);background:#f0338c;border-radius:6px;font-weight:900;
+    font-size:clamp(11px,3.2vw,15px);letter-spacing:.2em;line-height:1;padding:6px 8px 5px 11px;box-shadow:0 5px 10px rgba(5,15,60,.45);}
+  .prox-num{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 6px 8px rgba(5,15,60,.5));}
+  .prox-cinta{margin-top:14px;background:#fff;color:#0b0b14;transform:rotate(-2deg);font-weight:900;
+    font-size:clamp(14px,4.2vw,19px);letter-spacing:.28em;line-height:1;padding:9px 12px 8px 17px;box-shadow:0 8px 16px rgba(5,15,60,.4);}
+  .prox-paneles{display:flex;gap:12px;width:100%;margin-top:24px;}
+  .prox-panel{position:relative;flex:1;background:#0c2575;border:3px solid #fff;border-radius:12px;padding:16px 6px 15px;line-height:1;
+    box-shadow:inset 0 0 0 3px #f0338c,0 8px 16px rgba(5,15,60,.4);}
+  .prox-panel::after{content:"";position:absolute;inset:7px;border:1.5px dashed rgba(255,255,255,.45);border-radius:7px;pointer-events:none;}
+  .prox-panel span{display:block;font-weight:900;font-size:clamp(15px,4.4vw,20px);color:#ff5aa8;letter-spacing:.06em;margin-bottom:9px;}
+  .prox-panel b{display:block;font-weight:900;font-size:clamp(17px,5.2vw,24px);}
+  .prox-titulo{margin-top:20px;font-size:clamp(22px,7vw,34px);}
+  .prox-btn{margin-top:22px;}
+  .prox-pie{margin-top:14px;}
+  .prox-sedes{font-weight:800;font-size:13px;letter-spacing:.08em;line-height:1.4;margin-bottom:8px;opacity:1;}
   .rei-link-fila{display:flex;align-items:center;gap:10px;}
   .rei-link-fila span{flex:1;min-width:0;}
   .rei-copiar{flex:none;width:40px;height:40px;border-radius:8px;border:1.5px solid var(--border, #E2E2E2);
@@ -2801,7 +2824,7 @@
       <img class="brand-logo" src="logo.png" alt="La Copa de Basquet">
       <div class="brand-text">
         <span class="brand-nombre">La Copa de Basquet</span>
-        <span class="brand-sub">Jaguares Monterrey</span>
+        <span class="brand-sub">Edicion Febrero</span>
       </div>
     </div>
     <!-- En celular el buscador se esconde detrás de esta lupa: el encabezado
@@ -2877,7 +2900,7 @@
 </header>
 
 <!-- Solo se ve con body.solo-form: ahí no hay menú y no lleva a ningún lado. -->
-<div class="solo-marca"><img src="logo.png" alt=""><div><b>LA COPA DE BASQUET</b><span>JAGUARES MONTERREY</span></div></div>
+<div class="solo-marca"><img src="logo.png" alt=""><div><b>LA COPA DE BASQUET</b><span>EDICION FEBRERO</span></div></div>
 <div class="config-note" id="configNote" style="display:none;">
   <p>⚠️ No se pudo cargar la hoja conectada — mostrando datos de ejemplo. Revisa las URLs en CONFIG dentro del código.</p>
 </div>
@@ -3132,17 +3155,24 @@
 <!-- Próximamente (25 nov 2026). Ver PROXIMAMENTE en el script. -->
 <div id="proxPantalla" role="dialog" aria-modal="true" aria-label="La Copa de Basquet Edición Febrero">
   <div class="prox">
-    <div class="prox-logo"><img src="logo.png" alt="La Copa de Basquet"></div>
-    <div class="prox-liga">LA COPA DE BASQUET</div>
-    <div class="prox-sub">JAGUARES MONTERREY</div>
-    <div class="prox-linea"></div>
-    <div class="prox-titulo"><b id="proxTitulo" style="font-weight:inherit;">PRÓXIMAMENTE<br></b><span>EDICIÓN FEBRERO</span></div>
-    <div class="prox-fecha">Sábado 20 y domingo 21 de febrero · Varonil y femenil</div>
-    <div class="prox-fecha">Juvenil B: 2009 - 2010 · Juvenil C: 2011 - 2012</div>
+    <h1 class="prox-liga">LA COPA DE BASQUET</h1>
+    <div class="prox-cinta">VARONIL Y FEMENIL</div>
+    <div class="prox-fechas" aria-label="Sabado 20 y domingo 21 de febrero">
+      <span class="prox-dia" style="left:32%">SABADO</span><span class="prox-dia" style="left:68.5%">DOMINGO</span>
+      <svg class="prox-num" viewBox="0 0 1000 250" aria-hidden="true"><g font-family="Oswald,Anton,sans-serif" font-weight="700" text-anchor="middle"><text x="500" y="228" font-size="250" letter-spacing="8" fill="none" stroke="#fff" stroke-width="22" stroke-linejoin="miter">20<tspan font-size="110" dx="22" dy="-40">Y</tspan><tspan dx="22" dy="40">21</tspan></text><text x="500" y="228" font-size="250" letter-spacing="8" fill="none" stroke="#f0338c" stroke-width="10" stroke-linejoin="miter">20<tspan font-size="110" dx="22" dy="-40">Y</tspan><tspan dx="22" dy="40">21</tspan></text><text x="500" y="228" font-size="250" letter-spacing="8" fill="#0c2575">20<tspan font-size="110" dx="22" dy="-40">Y</tspan><tspan dx="22" dy="40">21</tspan></text><text x="500" y="228" font-size="250" letter-spacing="8" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="2" stroke-dasharray="6 6">20<tspan font-size="110" dx="22" dy="-40">Y</tspan><tspan dx="22" dy="40">21</tspan></text></g></svg>
+    </div>
+    <div class="prox-banda">FEBRERO</div>
+    <div class="prox-paneles">
+      <div class="prox-panel"><span>JUVENIL B</span><b>2009 - 2010</b></div>
+      <div class="prox-panel"><span>JUVENIL C</span><b>2011 - 2012</b></div>
+    </div>
+    <div class="prox-titulo"><b id="proxTitulo" style="font-weight:inherit;">PROXIMAMENTE</b></div>
     <!-- Solo con CONFIG.inscripcionEnPortada (30 nov 2026): se prende cuando
          Mauricio termine sus pruebas. -->
     <a class="prox-btn" id="proxInscribe" href="?view=inscripcion" hidden>INSCRIPCIONES ABIERTAS</a>
-    <div class="prox-pie">¿Dudas? WhatsApp <a href="https://wa.me/528117817451" target="_blank" rel="noopener">81 1781 7451</a></div>
+    <div class="prox-logo"><img src="logo.png" alt="La Copa de Basquet"></div>
+    <div class="prox-pie"><div class="prox-sedes">GANTE SAN PEDRO<br>JAGUARES MONTERREY</div>
+      ¿Dudas? WhatsApp <a href="https://wa.me/528117817451" target="_blank" rel="noopener">81 1781 7451</a></div>
   </div>
 </div>
 
@@ -3359,7 +3389,7 @@ const CONFIG = {
   gaId: "",  // la copa todavía no tiene su Google Analytics; vacío = no se carga
 
   nombreLiga: "LA COPA DE BASQUET",
-  subtituloLiga: "JAGUARES MONTERREY",
+  subtituloLiga: "EDICION FEBRERO",
   nombreTorneo: "Copa Febrero 2027",
   /* Pantalla "Próximamente" encima de todo (Mauricio, 25 nov 2026). Se
      quita cuando él diga: poner false y subir. */
@@ -7986,7 +8016,7 @@ function trayectoriaHTML(lineas){
 /* El dibujo de la credencial. El número sale hasta que ya jugó con uno, y los
    triples solo si ha metido. */
 function tarjetaCredencial(c){
-  const arriba = `<div class="lcred-top"><img src="logo.png" alt=""><div><b>La Copa de Basquet</b><small>Jaguares Monterrey</small></div><span class="lcred-cat">${c.categoria || ""}</span></div>`;
+  const arriba = `<div class="lcred-top"><img src="logo.png" alt=""><div><b>La Copa de Basquet</b><small>Copa Febrero 2027</small></div><span class="lcred-cat">${c.categoria || ""}</span></div>`;
   return `<div class="lcred" onclick="this.classList.toggle('volteada')"><div class="lcred-in">
     <div class="lcred-cara">${arriba}
       <div class="lcred-foto"><span class="lcred-ava">${c.avatar}</span>${c.numero ? `<span class="lcred-num">${c.numero}</span>` : ""}</div>
@@ -9613,7 +9643,7 @@ async function abrirCredencial(llave){
     reiPintar("Tu credencial", "Temporada " + c.temporada, `
       <div style="max-width:300px;margin:0 auto;border:2px solid #000;border-radius:14px;overflow:hidden;background:#fff;color:#111;text-align:center;">
         <div style="background:var(--navy);color:#fff;padding:12px;border-bottom:4px solid #f0338c;">
-          <b style="letter-spacing:.04em;">LA COPA DE BASQUET</b><br><span style="font-size:10px;letter-spacing:.3em;">JAGUARES MONTERREY</span></div>
+          <b style="letter-spacing:.04em;">LA COPA DE BASQUET</b><br><span style="font-size:10px;letter-spacing:.3em;">COPA FEBRERO 2027</span></div>
         <div style="padding:18px 14px;">${foto}
           <div style="font-size:20px;font-weight:900;margin-top:12px;">${reiEsc(c.nombre)}</div>
           <div style="font-size:15px;font-weight:800;color:#f0338c;margin-top:4px;">${reiEsc(c.equipo)}</div>
