@@ -2852,6 +2852,30 @@
 <script>document.documentElement.classList.add("copa-cargando");setTimeout(function(){document.documentElement.classList.remove("copa-cargando");},6000);</script>
 <style>html.copa-cargando{background:radial-gradient(130% 85% at 50% 8%,#3d78ff 0%,#1d4fd6 42%,#12379f 75%,#0b2470 100%) fixed;} html.copa-cargando body{background:transparent;} html.copa-cargando body > *{visibility:hidden !important;}</style>
 <style>
+  /* Talla del jersey (Mauricio, 23 dic 2026: "disena algo mejor" que la tabla
+     del proveedor). Se escoge tocando y las medidas salen sobre el jersey. */
+  .talla{border:1.5px solid #dfe4f2;border-radius:16px;overflow:hidden;background:#fff;}
+  .talla-dibujo{background:radial-gradient(120% 90% at 50% 0%,#2a5ae0 0%,#1846c9 50%,#0f2f8f 100%);padding:14px 10px 10px;}
+  .talla-dibujo svg{display:block;width:100%;max-width:330px;height:auto;margin:0 auto;}
+  .talla-dibujo svg *{transition:d .25s ease,opacity .2s;}
+  .talla-cuerpo{padding:14px;}
+  .talla-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#eef1f9;border-radius:11px;padding:4px;margin-bottom:12px;}
+  .talla-tabs button{border:0;background:none;border-radius:8px;padding:11px 0;font:800 14px Montserrat,sans-serif;color:#5b668a;cursor:pointer;}
+  .talla-tabs button[aria-pressed="true"]{background:#fff;color:#1846c9;box-shadow:0 1px 4px rgba(11,29,77,.18);}
+  .talla-op{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;}
+  .talla-op button{min-width:0;border:2px solid #dfe4f2;background:#fff;border-radius:11px;padding:14px 0;cursor:pointer;color:#0b1d4d;font-family:Montserrat,sans-serif;line-height:1.1;}
+  .talla-op b{display:block;font-weight:900;font-size:18px;}
+  .talla-op button[aria-pressed="true"]{background:#f0338c;border-color:#f0338c;color:#fff;}
+  .talla-medidas{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:58px;box-sizing:border-box;margin-top:11px;background:#eef1f9;border-radius:11px;font-size:12.5px;font-weight:600;color:#44507a;text-align:center;}
+  .talla-medidas b{font-weight:800;font-size:14px;color:#0b1d4d;margin-right:5px;}
+  .talla-medidas div{white-space:nowrap;}
+  .talla-medidas span{font-weight:900;font-size:17px;color:#1846c9;}
+  .talla-medidas small{font-size:12px;}
+  @media (max-width:359px){.talla-medidas b{font-size:13px;}.talla-medidas span{font-size:14px !important;}.talla-op{gap:5px;}.talla-op b{font-size:15px;}}
+  .talla button:focus-visible{outline:3px solid #0b1d4d;outline-offset:2px;}
+  @media (prefers-reduced-motion:reduce){.talla-dibujo svg *{transition:none;}}
+</style>
+<style>
   /* SCB en blanco sobre el azul (filtro del diseño nuevo de la liga). */
   .powered{color:#c9d6ff !important;font-size:12px;}
   .powered img{filter:grayscale(1) invert(1) brightness(1.3) contrast(2.2);}
@@ -10133,6 +10157,7 @@ function aplicarCodigoDeLink(){
   const caja = document.getElementById("iJgCodigo");
   if(!CODIGO_DE_LINK || !caja) return;
   caja.value = CODIGO_DE_LINK;
+  pintarTallas();
   verificarCodigoEquipoUI();
 }
 
@@ -10278,8 +10303,20 @@ function formJugadorHTML(){
       </div>
       <div class="insc-campo">
         <label for="iJgNumero">Número de jersey <span class="req">*</span></label>
-        <input type="text" id="iJgNumero" inputmode="numeric" maxlength="2" placeholder="De 0 a 99" autocomplete="off" oninput="this.value=this.value.replace(/[^0-9]/g,'');revisarNumeroJersey()">
+        <input type="text" id="iJgNumero" inputmode="numeric" maxlength="2" placeholder="De 0 a 99" autocomplete="off" oninput="this.value=this.value.replace(/[^0-9]/g,'');revisarNumeroJersey();dibujarTalla()">
         <div class="ayuda" id="iJgNumeroAyuda"></div>
+      </div>
+      <div class="insc-campo">
+        <label id="iJgTallaLbl">Talla de tu jersey <span class="req">*</span></label>
+        <div class="talla" role="group" aria-labelledby="iJgTallaLbl">
+          <div class="talla-dibujo"><svg id="tallaSvg" viewBox="0 0 330 254" role="img" aria-live="polite"></svg></div>
+          <div class="talla-cuerpo">
+            <div class="talla-tabs" id="tallaTabs"></div>
+            <div class="talla-op" id="tallaOp"></div>
+            <div class="talla-medidas" id="tallaMedidas" aria-live="polite"></div>
+          </div>
+        </div>
+        <input type="hidden" id="iJgTalla">
       </div>
 
       <div class="insc-menor-block" id="iJgMenorBlock" style="display:none;">
@@ -10530,6 +10567,56 @@ function quitarIne(lado){
    completa de equipos inscritos, solo confirma el que corresponde al
    código que escribieron. */
 let _equipoResuelto = null;
+
+/* Tallero del proveedor (Mauricio, 23 dic 2026), en cm: [talla, renglon chico,
+   ancho, largo]. El proveedor le dice EX a la XL de adulto. */
+const TALLAS_JERSEY = {
+  "Niño":   [["8","XCH",38,55],["10","CH",40.5,57.5],["12","M",43,60],["14","G",45.5,62.5],["16","XL",48,65]],
+  "Adulto": [["CH","",50.5,67.5],["M","",53,70],["L","",55.5,72.5],["XL","",58,75],["2XL","",60.5,77.5]]
+};
+let _tallaGrupo = "Adulto", _talla = null;
+/* El jersey se dibuja a escala: una talla mas grande SE VE mas grande. */
+function dibujarTalla(){
+  const t = TALLAS_JERSEY[_tallaGrupo].find(x => x[0] === _talla);
+  const [ , , an, la] = t || TALLAS_JERSEY[_tallaGrupo][2];
+  const k = 2.5, w = an*k/2, h = la*k, cx = 142, y1 = 210, y0 = y1 - h, yA = y0 + h*.34;  // el borde de abajo no se mueve
+  const x = v => (cx + v).toFixed(1), y = v => v.toFixed(1);
+  const hom = w*.66, cue = w*.36;   // orilla del hombro y del cuello
+  const cuerpo = `M${x(-hom)} ${y0} L${x(-cue)} ${y0} Q${x(0)} ${y(y0+h*.24)} ${x(cue)} ${y0} L${x(hom)} ${y0} Q${x(hom*.92)} ${y(yA-6)} ${x(w)} ${y(yA)} L${x(w)} ${y(y1)} L${x(-w)} ${y(y1)} L${x(-w)} ${y(yA)} Q${x(-hom*.92)} ${y(yA-6)} ${x(-hom)} ${y0} Z`;
+  const cuello = `M${x(-cue)} ${y0} Q${x(0)} ${y(y0+h*.24)} ${x(cue)} ${y0}`;
+  const sisa = s => `M${x(s*hom)} ${y0} Q${x(s*hom*.92)} ${y(yA-6)} ${x(s*w)} ${y(yA)}`;
+  const n = (document.getElementById("iJgNumero").value || "").trim();
+  const xl = cx + w + 16, ya = y1 + 15;
+  const txt = 'font-family="Montserrat,sans-serif" font-weight="900" fill="#fff"';
+  const cm = v => String(v) + " cm";
+  document.getElementById("tallaSvg").innerHTML = `
+    <path d="${cuerpo}" fill="#0c2575" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+    <path d="${cuello} ${sisa(1)} ${sisa(-1)}" fill="none" stroke="#f0338c" stroke-width="4"/>
+    ${n ? `<text x="${cx}" y="${y(y0+h*.8)}" text-anchor="middle" font-family="Oswald,Anton,sans-serif" font-weight="700" font-size="${(h*.44).toFixed(0)}" fill="#fff" stroke="#f0338c" stroke-width="2.5" paint-order="stroke">${n.replace(/[^0-9]/g,"")}</text>` : ""}
+    <g stroke="#fff" stroke-width="2" fill="none">
+      <path d="M${x(-w)} ${ya} H${x(w)} M${x(-w+6)} ${ya-5} l-6 5 l6 5 M${x(w-6)} ${ya-5} l6 5 l-6 5"/>
+      <path d="M${xl} ${y0} V${y(y1)} M${xl-5} ${y0+6} l5 -6 l5 6 M${xl-5} ${y(y1-6)} l5 6 l5 -6"/>
+    </g>
+    <text x="${cx}" y="${y(ya+22)}" text-anchor="middle" font-size="16" ${txt}>${t ? cm(an) + ' <tspan font-size="11">de ancho</tspan>' : "ANCHO"}</text>
+    <text x="${xl+11}" y="${y(y0+h/2)}" font-size="16" ${txt}>${t ? cm(la) : "LARGO"}</text>
+    ${t ? `<text x="${xl+11}" y="${y(y0+h/2+15)}" font-size="11" ${txt} opacity=".85">de largo</text>` : ""}`;
+  document.getElementById("tallaSvg").setAttribute("aria-label", t ? `${_tallaGrupo} ${_talla}: ${an} cm de ancho y ${la} cm de largo` : "Escoge tu talla para ver las medidas");
+}
+function pintarTallas(){
+  document.getElementById("tallaTabs").innerHTML = Object.keys(TALLAS_JERSEY).map(g =>
+    `<button type="button" aria-pressed="${g===_tallaGrupo}" onclick="_tallaGrupo='${g}';_talla=null;pintarTallas()">${g}</button>`).join("");
+  document.getElementById("tallaOp").innerHTML = TALLAS_JERSEY[_tallaGrupo].map(([t]) =>
+    `<button type="button" aria-pressed="${t===_talla}" onclick="_talla='${t}';pintarTallas()"><b>${t}</b></button>`).join("");
+  // Siempre las dos medidas juntas, ancho por largo: el ancho solo confundia
+  // (Mauricio, 23 dic 2026).
+  const m = TALLAS_JERSEY[_tallaGrupo].find(x => x[0] === _talla);
+  document.getElementById("tallaMedidas").innerHTML = m
+    ? `<div><b>${_tallaGrupo} ${_talla}</b> <span>${m[2]} x ${m[3]} cm</span></div><small>ancho x largo</small>`
+    : "Toca tu talla para ver las medidas";
+  // "Niño 12" o "Adulto M": asi no se confunde la M de nino con la de adulto.
+  document.getElementById("iJgTalla").value = _talla ? _tallaGrupo + " " + _talla : "";
+  dibujarTalla();
+}
 
 /* Números de jersey ya elegidos en el equipo, para avisar al teclear. */
 let _numerosTomados = [];
@@ -10852,6 +10939,8 @@ async function enviarAltaJugador(){
   const numeroJersey = document.getElementById("iJgNumero").value.trim();
   if(!/^\d{1,2}$/.test(numeroJersey)) return mostrarMsgInsc("iJgMsg","err","Escribe tu número de jersey, de 0 a 99.");
   if(numeroJerseyTomado(numeroJersey)) return mostrarMsgInsc("iJgMsg","err","El " + numeroJersey + " ya lo tiene alguien de tu equipo. Elige otro.");
+  const tallaJersey = document.getElementById("iJgTalla").value;
+  if(!tallaJersey) return mostrarMsgInsc("iJgMsg","err","Escoge la talla de tu jersey.");
   if(!correo) return mostrarMsgInsc("iJgMsg","err","Escribe tu correo electrónico.");
   if(!correoTieneFormatoValido(correo)) return mostrarMsgInsc("iJgMsg","err","Ese correo no parece válido. Revísalo bien.");
   // Aquí importa el doble: a este correo se manda la credencial. Si está
@@ -10909,7 +10998,7 @@ async function enviarAltaJugador(){
     const data = await enviarAlSheet({
       action: "altaJugador",
       nombre: nombrePila, apellido, fechaNacimiento,
-      correo, celular, codigo, foto: _fotoJugador, numeroJersey,
+      correo, celular, codigo, foto: _fotoJugador, numeroJersey, tallaJersey,
       menorDeEdad,
       tutorNombre: menorDeEdad ? tutorNombre : "",
       cartaResponsivaAceptada: menorDeEdad ? true : false,
@@ -10930,6 +11019,10 @@ async function enviarAltaJugador(){
     document.getElementById("iJgNombre").value = "";
     document.getElementById("iJgApellido").value = "";
     document.getElementById("iJgFechaNac").value = "";
+    _numerosTomados.push(numeroJersey);
+    document.getElementById("iJgNumero").value = "";
+    _talla = null;
+    pintarTallas();
     document.getElementById("iJgCorreo").value = "";
     document.getElementById("iJgCelular").value = "";
     /* El equipo se queda puesto: viene del link y en el mismo celular se
