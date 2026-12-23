@@ -750,6 +750,23 @@
   .prox-panel span{font-size:clamp(24px,7.4vw,34px);letter-spacing:.04em;line-height:.95;margin-bottom:10px;}
   .prox-panel span i{display:block;font-style:normal;font-weight:800;font-size:.42em;color:#fff;letter-spacing:.42em;margin:0 -.42em 6px 0;}
   .prox-panel b{display:block;font-weight:900;font-size:clamp(17px,5.2vw,24px);}
+  .prox-fechas{width:82%;margin-left:auto;margin-right:auto;}
+  .prox-paneles{gap:10px;}
+  .prox-panel{padding:20px 4px 19px;}
+  .prox-panel span{font-size:clamp(27px,8.3vw,42px);margin-bottom:12px;}
+  .prox-panel b{font-size:clamp(19px,5.8vw,30px);}
+  .prox-banda{transform:none;margin-top:18px;}
+  .prox-paneles{margin-top:18px;}
+  .prox-btn{display:inline-flex;align-items:center;gap:14px;white-space:nowrap;font-size:clamp(16px,4.8vw,21px);
+    padding:13px 13px 13px 24px;box-shadow:0 8px 16px rgba(5,15,60,.4);}
+  .prox-btn b{display:inline-flex;align-items:center;justify-content:center;width:1.6em;height:1.6em;border-radius:50%;
+    background:#fff;color:#f0338c;font-size:1.15em;line-height:1;padding-bottom:.12em;box-sizing:border-box;}
+  #proxPantalla .prox{--ritmo:clamp(16px,2.7svh,30px);min-height:100svh;justify-content:center;gap:var(--ritmo);}
+  #proxPantalla .prox > *{margin-top:0;margin-bottom:0;}
+  #proxPantalla .prox > .prox-cinta{margin-top:calc(12px - var(--ritmo));}
+  #proxPantalla .prox > .prox-pie{margin-top:calc(12px - var(--ritmo));}
+  .prox-titulo:has(> b:empty){display:none;}
+  .prox-dia{width:7.4em;box-sizing:border-box;text-align:center;font-size:clamp(10px,2.8vw,13px);padding:6px 0 5px .2em;}
   .prox-titulo{margin-top:20px;font-size:clamp(22px,7vw,34px);}
   .prox-btn{margin-top:22px;}
   .prox-pie{margin-top:14px;}
@@ -3177,8 +3194,8 @@
     <h1 class="prox-liga">LA COPA DE BASQUET</h1>
     <div class="prox-cinta">VARONIL Y FEMENIL</div>
     <div class="prox-fechas" aria-label="Sabado 20 y domingo 21 de febrero">
-      <span class="prox-dia" style="left:32%">SABADO</span><span class="prox-dia" style="left:68.5%">DOMINGO</span>
-      <svg class="prox-num" viewBox="0 0 1000 250" aria-hidden="true"><g font-family="Oswald,Anton,sans-serif" font-weight="700" text-anchor="middle"><text x="500" y="228" font-size="250" letter-spacing="8" fill="none" stroke="#fff" stroke-width="22" stroke-linejoin="miter">20<tspan font-size="110" dx="22" dy="-40">Y</tspan><tspan dx="22" dy="40">21</tspan></text><text x="500" y="228" font-size="250" letter-spacing="8" fill="none" stroke="#f0338c" stroke-width="10" stroke-linejoin="miter">20<tspan font-size="110" dx="22" dy="-40">Y</tspan><tspan dx="22" dy="40">21</tspan></text><text x="500" y="228" font-size="250" letter-spacing="8" fill="#0c2575">20<tspan font-size="110" dx="22" dy="-40">Y</tspan><tspan dx="22" dy="40">21</tspan></text><text x="500" y="228" font-size="250" letter-spacing="8" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="2" stroke-dasharray="6 6">20<tspan font-size="110" dx="22" dy="-40">Y</tspan><tspan dx="22" dy="40">21</tspan></text></g></svg>
+      <span class="prox-dia" style="left:32.65%">SABADO</span><span class="prox-dia" style="left:69.05%">DOMINGO</span>
+      <svg class="prox-num" viewBox="0 0 1000 240" aria-hidden="true"><g font-family="Oswald,Anton,sans-serif" font-weight="700" text-anchor="middle"><text x="500" y="228" font-size="250" letter-spacing="8" fill="none" stroke="#fff" stroke-width="22" stroke-linejoin="miter">20<tspan font-size="110" dx="22" dy="-40">Y</tspan><tspan dx="22" dy="40">21</tspan></text><text x="500" y="228" font-size="250" letter-spacing="8" fill="none" stroke="#f0338c" stroke-width="10" stroke-linejoin="miter">20<tspan font-size="110" dx="22" dy="-40">Y</tspan><tspan dx="22" dy="40">21</tspan></text><text x="500" y="228" font-size="250" letter-spacing="8" fill="#0c2575">20<tspan font-size="110" dx="22" dy="-40">Y</tspan><tspan dx="22" dy="40">21</tspan></text><text x="500" y="228" font-size="250" letter-spacing="8" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="2" stroke-dasharray="6 6">20<tspan font-size="110" dx="22" dy="-40">Y</tspan><tspan dx="22" dy="40">21</tspan></text></g></svg>
     </div>
     <div class="prox-banda">FEBRERO</div>
     <div class="prox-paneles">
@@ -3188,7 +3205,7 @@
     <div class="prox-titulo"><b id="proxTitulo" style="font-weight:inherit;">PROXIMAMENTE</b></div>
     <!-- Solo con CONFIG.inscripcionEnPortada (30 nov 2026): se prende cuando
          Mauricio termine sus pruebas. -->
-    <a class="prox-btn" id="proxInscribe" href="?view=inscripcion" hidden>INSCRIPCIONES ABIERTAS</a>
+    <a class="prox-btn" id="proxInscribe" href="?view=inscripcion" hidden>INSCRIPCIONES ABIERTAS <b>&rsaquo;</b></a>
     <div class="prox-logo"><img src="logo.png" alt="La Copa de Basquet"></div>
     <div class="prox-pie"><div class="prox-sedes">GANTE SAN PEDRO<br>JAGUARES MONTERREY</div>
       ¿Dudas? WhatsApp <a href="https://wa.me/528117817451" target="_blank" rel="noopener">81 1781 7451</a>
