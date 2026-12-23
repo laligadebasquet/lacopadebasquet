@@ -15,7 +15,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <title>La Copa de Basquet | Febrero 2027</title>
-<meta name="description" content="La Copa de Basquet · Febrero 2027 · Sábado 20 y domingo 21 de febrero. Juvenil B y Juvenil C, varonil y femenil.">
+<meta name="description" content="La Copa de Basquet · Febrero 2027 · Sábado 20 y domingo 21 de febrero. Juvenil Mayor y Juvenil Menor, varonil y femenil.">
 <meta property="og:title" content="La Copa de Basquet">
 <meta property="og:image" content="https://lacopadebasquet.com/logo.png">
 <meta name="theme-color" content="#1846c9">
@@ -690,6 +690,10 @@
   body.solo-form .modal-overlay{background:rgba(11,29,77,.85);}
   body.solo-form footer{background:transparent;color:#c9d6ff;border:0;}
   body.solo-form footer a{color:#fff;}
+  /* En la portada negra el logo azul marino de SCB no se veia (Mauricio, 22 dic):
+     ahi va en blanco, como los logos sobre fondo oscuro del diseno nuevo. */
+  body.solo-form footer .powered{color:#999;}
+  body.solo-form footer .powered img{filter:brightness(0) invert(1);}
   /* Quien abrió el reglamento por su link (el capitán que reinscribe) no
      viene del formulario: "Volver a Inscribir Equipo" lo mandaba a inscribir
      a su equipo como nuevo. */
@@ -748,6 +752,8 @@
   .prox-btn{margin-top:22px;}
   .prox-pie{margin-top:14px;}
   .prox-sedes{font-weight:800;font-size:13px;letter-spacing:.08em;line-height:1.4;margin-bottom:8px;opacity:1;}
+  .prox-powered{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-size:11px;color:#fff;opacity:.6;text-decoration:none;}
+  .prox-powered img{height:20px;width:auto;filter:brightness(0) invert(1);}
   .rei-link-fila{display:flex;align-items:center;gap:10px;}
   .rei-link-fila span{flex:1;min-width:0;}
   .rei-copiar{flex:none;width:40px;height:40px;border-radius:8px;border:1.5px solid var(--border, #E2E2E2);
@@ -3174,8 +3180,8 @@
     </div>
     <div class="prox-banda">FEBRERO</div>
     <div class="prox-paneles">
-      <div class="prox-panel"><span>JUVENIL B</span><b>2009 - 2010</b></div>
-      <div class="prox-panel"><span>JUVENIL C</span><b>2011 - 2012</b></div>
+      <div class="prox-panel"><span>JUVENIL MAYOR</span><b>2009 - 2010</b></div>
+      <div class="prox-panel"><span>JUVENIL MENOR</span><b>2011 - 2012</b></div>
     </div>
     <div class="prox-titulo"><b id="proxTitulo" style="font-weight:inherit;">PROXIMAMENTE</b></div>
     <!-- Solo con CONFIG.inscripcionEnPortada (30 nov 2026): se prende cuando
@@ -3421,9 +3427,9 @@ const CONFIG = {
   // Dos categorías por año de nacimiento, cada una varonil y femenil
   // (Mauricio, 14 dic 2026). Van con el mismo nombre que COPA_CATEGORIAS_
   // en el Apps Script de la copa: el servidor rechaza cualquier otro.
-  categorias: ["Juvenil B Varonil", "Juvenil B Femenil", "Juvenil C Varonil", "Juvenil C Femenil"],
-  // Los de 2011 y 2012 pueden subir a Juvenil B, pero no al revés.
-  aniosPorCategoria: { "Juvenil B": [2009, 2010, 2011, 2012], "Juvenil C": [2011, 2012] },
+  categorias: ["Juvenil Mayor Varonil", "Juvenil Mayor Femenil", "Juvenil Menor Varonil", "Juvenil Menor Femenil"],
+  // Los de 2011 y 2012 pueden subir a Juvenil Mayor, pero no al revés.
+  aniosPorCategoria: { "Juvenil Mayor": [2009, 2010, 2011, 2012], "Juvenil Menor": [2011, 2012] },
   // Dirección del gimnasio/sede, se muestra en la pestaña Información > Dónde Estamos.
   direccion: "Jaguares Monterrey",
   // Link directo a Google Maps (más preciso que una búsqueda por texto).
@@ -7504,14 +7510,14 @@ const REGLAMENTO_HTML = `
 <p>Cada equipo puede tener un máximo de 12 jugadores. Se recomienda un mínimo de 8; el equipo paga por los jugadores que tenga dados de alta.</p>
 <p>El último día para inscribir equipos y dar de alta jugadores es el viernes 12 de febrero de 2027. Después de esa fecha no se reciben altas.</p>
 <p>Si un jugador no aparece en la cédula, no podrá participar en el partido.</p>
-<p>Un jugador no puede jugar con dos equipos de la misma categoría. Un jugador de Juvenil C sí puede jugar, además, con un equipo de Juvenil B; en ese caso paga su inscripción en cada equipo.</p>
+<p>Un jugador no puede jugar con dos equipos de la misma categoría. Un jugador de Juvenil Menor sí puede jugar, además, con un equipo de Juvenil Mayor; en ese caso paga su inscripción en cada equipo.</p>
 <h5 class="reglamento-h3">5.1 Menores de edad</h5>
 <p>Para los jugadores menores de edad, un padre, madre o tutor deberá llenar sus datos al momento del alta y aceptar la carta responsiva.</p>
 
 <h4 class="reglamento-h2">6. Categorías</h4>
-<ul class="reglamento-list"><li>Juvenil B: nacidos en 2009 y 2010.</li><li>Juvenil C: nacidos en 2011 y 2012.</li></ul>
+<ul class="reglamento-list"><li>Juvenil Mayor: nacidos en 2009 y 2010.</li><li>Juvenil Menor: nacidos en 2011 y 2012.</li></ul>
 <p>Ambas categorías son varonil y femenil.</p>
-<p>Los jugadores nacidos en 2011 y 2012 pueden jugar en Juvenil B; los nacidos en 2009 y 2010 no pueden jugar en Juvenil C. No se admiten jugadores nacidos en 2008 o antes.</p>
+<p>Los jugadores nacidos en 2011 y 2012 pueden jugar en Juvenil Mayor; los nacidos en 2009 y 2010 no pueden jugar en Juvenil Menor. No se admiten jugadores nacidos en 2008 o antes.</p>
 <p>Si un equipo alinea a un jugador que no corresponde a su categoría por año de nacimiento, perderá ese partido 20-0.</p>
 
 <h4 class="reglamento-h2">7. Sistema de competencia</h4>
